@@ -646,3 +646,51 @@ body.console-mode{background:var(--bg)}
 .dt-scroll::-webkit-scrollbar-corner{background:transparent}
 .dt-scroll{scrollbar-width:none;-ms-overflow-style:none}
 .dt-scroll::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* ================= v45: توحيد كل الشاشات على نفس الاتجاه ================= */
+.pg-wrap{flex:1;min-height:0;overflow:auto;padding:10px 12px;background:var(--bg)}
+.pg-wrap .card{border-radius:8px;box-shadow:none;border:1px solid var(--line);background:#fff}
+.pg-wrap .card.pad{padding:12px 14px}
+.pg-wrap .grid{gap:8px}
+.pg-wrap .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-wrap .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-wrap .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-wrap .stat{padding:9px 12px}
+.pg-wrap .stat .k{font-size:10.5px;font-weight:700;color:var(--muted)}
+.pg-wrap .stat .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:2px}
+.pg-wrap .field{margin-bottom:10px}
+.pg-wrap .field label{display:block;font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:3px}
+.pg-wrap .field input,.pg-wrap .field select,.pg-wrap .field textarea{
+  width:100%;height:30px;font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:#fff;color:var(--ink)}
+.pg-wrap .field textarea{height:auto;padding:6px 8px}
+.pg-wrap .field .hint{font-size:10.5px;color:var(--muted);margin-top:2px}
+.pg-wrap .btn{height:30px;padding:0 12px;border-radius:6px;font-size:12px;font-weight:700}
+.pg-wrap .btn.block{width:100%;height:34px}
+.pg-wrap .empty{padding:22px;font-size:12.5px}
+.pg-wrap table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+.pg-wrap table.t th,.pg-wrap table.t td{padding:6px 8px;border-bottom:1px solid var(--line-2);text-align:right;height:32px}
+.pg-wrap table.t th{font-size:11px;font-weight:800;color:#5d6b66;background:#fafbfa}
+.pg-wrap h2,.pg-wrap h3{font-size:13.5px;font-weight:800}
+.pg-wrap .chip{height:20px;font-size:10.5px;padding:0 7px;border-radius:4px}
+/* بلوكات الرئيسية */
+.home-blocks{margin-top:10px}
+.blk-f{padding:7px 10px;border-top:1px solid var(--line-2);margin-top:auto}
+.blk-f a{font-size:11px;color:var(--brand);font-weight:700}
+.blk-links{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+.blk-links .dt-btn{flex:0 0 auto}
+@media(max-width:960px){
+  .pg-wrap{padding:8px}
+  .pg-wrap .grid.g4,.pg-wrap .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .pg-wrap .grid.g4,.pg-wrap .grid.g3,.pg-wrap .grid.g2{grid-template-columns:1fr}
+}
+/* شاشة الدخول بشكل أحدث */
+.login{background:linear-gradient(160deg,#0b3a32 0%,#0f5c4e 60%,#12705e 100%)}
+.login .box{max-width:360px}
+.login .seal-img{width:120px;height:120px;margin-bottom:6px}
+.login h1{font-size:18px;margin:14px 0 2px}
+.login .sub{font-size:12px;margin-bottom:14px}
+.login .card{border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.28);padding:16px}
+.login .card .field label{font-size:11px}
+.login .card input{height:34px;font-size:13px}
+.login .btn.block{height:36px;background:var(--brand);color:#fff}

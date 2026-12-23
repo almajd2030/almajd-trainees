@@ -399,6 +399,7 @@
           <button class="dt-btn${st.review ? ' on' : ''}" data-act="cs-review" id="dtreview">محتاج مراجعة <b id="dtrevn">—</b></button>
           <button class="dt-btn only-mob" data-act="cs-filter">فلتر</button>
           <div class="sp"></div>
+          <button class="dt-btn primary" data-act="new-trainee">＋ متدرب جديد</button>
           <span class="dt-count" id="dtcount">…</span>
         </div>
         <div class="dt-scroll" id="dtscroll">
@@ -723,8 +724,10 @@
   V.afterRender = function (m) {
     if (prevAfter) prevAfter(m);
     const hash = location.hash || '#/';
-    const isConsole = /^#\/(m|t\/|reports)/.test(hash);
-    document.body.classList.toggle('console-mode', isConsole);
+    document.body.classList.toggle('console-mode', !!A.state.user);
+    if (/^#\/$/.test(hash) && !MF.state.rows) {
+      MF.load().then(() => { if (/^#\/$/.test(location.hash || '#/')) A.render(); }).catch(() => {});
+    }
     if (/^#\/m$/.test(hash)) MF.mount();
     if (/^#\/t\//.test(hash)) MF.paintPhoto();
     if (/^#\/reports$/.test(hash) && !MF.state.rows) {

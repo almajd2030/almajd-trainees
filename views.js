@@ -56,7 +56,19 @@
     ['#/more', 'المزيد', '☰']
   ];
 
+  const CRUMBS = {
+    '#/': ['home', 'الرئيسية'], '#/trainees': ['list', 'المتدربون'], '#/courses': ['rep', 'الدورات'],
+    '#/reports': ['rep', 'التقارير'], '#/more': ['set', 'المزيد'], '#/settings': ['set', 'الإعدادات'],
+    '#/help': ['set', 'المساعدة'], '#/payments': ['rep', 'المدفوعات'], '#/certs': ['rep', 'الشهادات'],
+    '#/audit': ['audit', 'سجل الحركة'], '#/import': ['imp', 'الاستيراد'], '#/u': ['uni', 'الجامعات'],
+    '#/structure': ['uni', 'هيكل الجامعات']
+  };
+
   function shell(active, content, fab) {
+    if (window.Mf && window.Mf.shell) {
+      const c = CRUMBS[active] || ['home', 'الرئيسية'];
+      return window.Mf.shell(c[0], `<a href="#/">الرئيسية</a> / <b>${c[1]}</b>`, `<div class="pg-wrap">${content}</div>`, false);
+    }
     const nav = NAV.map(([href, label, ic]) =>
       `<a href="${href}" class="${active === href ? 'on' : ''}"><span class="ic">${ic}</span><span>${label}</span></a>`).join('');
     const s = A.state;
@@ -95,8 +107,9 @@
         <h1>قاعدة بيانات المتدربين</h1>
         <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
         <form id="loginform" class="card pad" method="post" action="#/login">
-          <div class="field"><label>الإيميل</label>
-            <input type="email" name="email" autocomplete="username" inputmode="email" required placeholder="name@example.com"></div>
+          <div class="field"><label>اسم المستخدم أو الإيميل</label>
+            <input type="text" name="user" autocomplete="username" required placeholder="Mahmoud" dir="auto">
+            <div class="hint">اكتب اسم المستخدم (مثال: Mahmoud) أو إيميلك الكامل.</div></div>
           <div class="field"><label>كلمة السر</label>
             <input type="password" name="password" autocomplete="current-password" required></div>
           <p class="small" id="loginerr" style="color:#b3261e;display:none"></p>
@@ -106,6 +119,27 @@
           </div>
         </form>
         <p class="tiny note">البيانات خاصة — ممنوع مشاركة الرابط أو كلمة السر.</p>
+      </div>
+    </div>`;
+  };
+
+  /* ---------------- تعيين كلمة سر جديدة (لينك الاسترجاع) ---------------- */
+  V.recovery = function () {
+    return `
+    <div class="login">
+      <div class="box">
+        <img class="seal-img" src="icons/seal-560.png" alt="ختم المجد">
+        <h1>كلمة سر جديدة</h1>
+        <div class="sub">اكتب كلمة السر الجديدة مرتين</div>
+        <form id="recform" class="card pad">
+          <div class="field"><label>كلمة السر الجديدة</label>
+            <input type="password" name="p1" autocomplete="new-password" minlength="6" required></div>
+          <div class="field"><label>تأكيد كلمة السر</label>
+            <input type="password" name="p2" autocomplete="new-password" minlength="6" required></div>
+          <p class="small" id="recerr" style="color:#b3261e;display:none"></p>
+          <button class="btn block" type="submit">حفظ كلمة السر</button>
+        </form>
+        <p class="tiny note">بعد الحفظ هتدخل على القاعدة على طول.</p>
       </div>
     </div>`;
   };
@@ -605,6 +639,29 @@
       });
     }
 
+    const rf = document.getElementById('recform');
+    if (rf) {
+      rf.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(rf);
+        const errEl = document.getElementById('recerr');
+        errEl.style.display = 'none';
+        const p1 = (fd.get('p1') || '').toString(), p2 = (fd.get('p2') || '').toString();
+        if (p1.length < 6) { errEl.textContent = 'كلمة السر لازم ٦ حروف أو أكتر'; errEl.style.display = 'block'; return; }
+        if (p1 !== p2) { errEl.textContent = 'كلمتين السر مش زي بعض'; errEl.style.display = 'block'; return; }
+        const btn = rf.querySelector('button');
+        btn.disabled = true; btn.textContent = '...';
+        try {
+          await A.updatePassword(p1);
+          A.toast('اتحفظت كلمة السر — أهلاً بيك');
+          await A.loadAll().catch(() => {});
+          A.go('#/'); A.render();
+        } catch (e) {
+          errEl.textContent = e.message; errEl.style.display = 'block';
+        } finally { btn.disabled = false; btn.textContent = 'حفظ كلمة السر'; }
+      });
+    }
+
     const lf = document.getElementById('loginform');
     if (lf) {
       lf.addEventListener('submit', async (ev) => {
@@ -616,7 +673,9 @@
         btn.disabled = true; btn.textContent = '...';
         try {
           A.cleanUrl && A.cleanUrl();
-          await A.signIn((fd.get('email') || '').toString().trim(), (fd.get('password') || '').toString());
+          const who = A.resolveLogin((fd.get('user') || fd.get('email') || '').toString());
+          if (!who) throw new Error('اسم المستخدم ده مش معروف. اكتب إيميلك الكامل، أو كلّم المدير.');
+          await A.signIn(who, (fd.get('password') || '').toString());
           document.getElementById('root').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
           await A.loadAll();
           A.go('#/');
@@ -653,10 +712,12 @@
     if (act === 'open-cert') { A.go('#/cert/' + el.dataset.id); return; }
     if (act === 'forgot') {
       ev.preventDefault();
-      openDlg('استرجاع كلمة السر', `<p class="small">اكتب إيميلك وهنبعتلك لينك تعيّن بيه كلمة سر جديدة.</p>
-        <div class="field"><label>الإيميل</label><input name="email" type="email" required value=""></div>`, 'ابعت اللينك', async (fd) => {
-        await A.resetPassword((fd.get('email') || '').toString().trim());
-        A.toast('لو الإيميل مسجل، هتوصلك رسالة فيها لينك');
+      openDlg('استرجاع كلمة السر', `<p class="small">اكتب اسم المستخدم أو إيميلك، وهنبعتلك لينك تعيّن بيه كلمة سر جديدة.</p>
+        <div class="field"><label>اسم المستخدم أو الإيميل</label><input name="user" type="text" required value="" dir="auto"></div>`, 'ابعت اللينك', async (fd) => {
+        const who = A.resolveLogin((fd.get('user') || '').toString());
+        if (!who) throw new Error('اسم المستخدم ده مش معروف. اكتب إيميلك الكامل.');
+        await A.resetPassword(who);
+        A.toast('لو الحساب مسجل، هيوصلك لينك على الإيميل');
       });
       return;
     }

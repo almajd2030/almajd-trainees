@@ -358,9 +358,35 @@
     localStorage.removeItem('mjd_tr_cache');
     App.go('#/login');
   };
+  const USERNAMES = { 'mahmoud': 'sunaae2almajd@gmail.com', 'محمود': 'sunaae2almajd@gmail.com' };
+
+  App.resolveLogin = function (v) {
+    const s0 = String(v || '').trim();
+    if (!s0) return '';
+    if (s0.indexOf('@') > -1) return s0;
+    const k = s0.toLowerCase().replace(/[أإآ]/g, 'ا');
+    return USERNAMES[k] || '';
+  };
+
   App.resetPassword = async function (email) {
     const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (/rate limit|too many|only request this/i.test(error.message)) {
+        throw new Error('اتبعتت رسائل كتير في وقت قصير. استنى حوالي ساعة وجرب تاني، أو كلّم المدير.');
+      }
+      throw new Error(error.message);
+    }
+  };
+
+  App.updatePassword = async function (pw) {
+    const { error } = await sb.auth.updateUser({ password: pw });
+    if (error) {
+      if (/rate limit|too many/i.test(error.message)) throw new Error('محاولات كتير — استنى شوية وجرب تاني.');
+      throw new Error(error.message);
+    }
+    App.state.recovery = false;
+    const r = await sb.rpc('tr_my_role');
+    App.state.role = r.error ? null : (r.data || null);
   };
 
   /* ---------------- router ---------------- */
@@ -370,6 +396,11 @@
   App.render = function () {
     const root = document.getElementById('root');
     const hash = location.hash || '#/';
+    if (App.state.recovery) {
+      root.innerHTML = window.Views.recovery();
+      if (window.Views.afterRender) window.Views.afterRender([]);
+      return;
+    }
     if (!App.state.user) {
       root.innerHTML = window.Views.login();
       if (window.Views.afterRender) window.Views.afterRender([]);
@@ -394,6 +425,21 @@
 
   App.boot = async function () {
     App.cleanUrl();
+    /* لينك استرجاع كلمة السر: التوكن بييجي في الهاش */
+    const hh = location.hash || '';
+    if (/access_token=/.test(hh) && /type=recovery/.test(hh)) {
+      const q = new URLSearchParams(hh.replace(/^#/, ''));
+      const at = q.get('access_token'), rt = q.get('refresh_token') || '';
+      try {
+        const r = await sb.auth.setSession({ access_token: at, refresh_token: rt });
+        if (r.error) throw r.error;
+        App.state.recovery = true;
+        App.state.user = r.data.user || null;
+      } catch (e) {
+        App.state.recoveryError = 'لينك الاسترجاع انتهت صلاحيته أو اتستخدم قبل كده. اطلب لينك جديد.';
+      }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }

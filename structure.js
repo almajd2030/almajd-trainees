@@ -10,23 +10,54 @@
   const cohs = (fid) => (A.state.cohorts || []).filter(c => c.faculty_id === fid);
 
   /* ---------- 1) شاشة الشعار ---------- */
+  function money(n) { return Number(n || 0).toLocaleString('en-US'); }
+
   V.home = function () {
-    const s = A.state;
-    const t = A.totals();
-    return `
-    <div class="splash">
-      <button class="splash-seal" data-act="go" data-href="#/u" aria-label="ابدأ">
-        <img src="icons/seal-560.png" alt="ختم المجد">
-      </button>
-      <h1>${esc((s.settings && s.settings.center_name) || 'مؤسسة المجد للتدريب')}</h1>
-      <p class="muted small">قاعدة بيانات المتدربين</p>
-      <button class="btn" style="margin-top:18px" data-act="go" data-href="#/u">ابدأ</button>
-      <div class="splash-stats">
-        <div><b>${t.trainees}</b><span>متدرب</span></div>
-        <div><b>${unis().length}</b><span>جامعة</span></div>
-        <div><b>${(s.faculties || []).length}</b><span>كلية/قسم</span></div>
-      </div>
-    </div>`;
+    const rows = (window.Mf && window.Mf.state && window.Mf.state.rows) || null;
+    let body;
+    if (!rows) {
+      body = '<div class="dt-load">بيحمّل أرقام القاعدة…</div>';
+    } else {
+      const paid = rows.reduce((a, r) => a + Number(r.total_paid || 0), 0);
+      const rest = rows.reduce((a, r) => a + Number(r.remaining_amount || 0), 0);
+      const rev = rows.filter(r => r.needs_review).length;
+      const certs = rows.reduce((a, r) => a + [1, 2, 3, 4].filter(i => r['cert_' + i + '_no']).length, 0);
+      const flagged = rows.filter(r => r.needs_review).slice(0, 8);
+      const late = rows.slice().sort((a, b) => Number(b.remaining_amount || 0) - Number(a.remaining_amount || 0)).slice(0, 8);
+      const byBatch = {};
+      rows.forEach(r => { const b = r.batch || 'غير محدد'; byBatch[b] = (byBatch[b] || 0) + 1; });
+      const batches = Object.entries(byBatch).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      const row = (a, b, cls) => `<div class="bl-row"><span>${esc(a)}</span><b class="${cls || ''}">${esc(b)}</b></div>`;
+      const empty = '<div class="bl-empty">مفيش بيانات</div>';
+      body = `
+        <div class="kpi">
+          <div class="k"><span>إجمالي المتدربين</span><b>${money(rows.length)}</b></div>
+          <div class="k gold"><span>محصّل</span><b>${money(paid)} ج.م</b></div>
+          <div class="k red"><span>باقي</span><b>${money(rest)} ج.م</b></div>
+          <div class="k teal"><span>شهادات</span><b>${money(certs)}</b></div>
+          <div class="k red"><span>محتاج مراجعة</span><b>${money(rev)}</b></div>
+        </div>
+        <div class="pf-blocks home-blocks">
+          <div class="blk"><div class="blk-h">محتاج مراجعة (${money(rev)})</div>
+            ${flagged.length ? flagged.map(r => row((r.source_row ? '#' + r.source_row + ' ' : '') + (r.full_name || '—'), r.review_note || 'مراجعة')).join('') : empty}
+            <div class="blk-f"><a href="#/m" data-act="go" data-href="#/m">افتح القايمة كلها ›</a></div></div>
+          <div class="blk"><div class="blk-h">أعلى متأخرات</div>
+            ${late.filter(r => Number(r.remaining_amount || 0) > 0).length ? late.filter(r => Number(r.remaining_amount || 0) > 0).map(r => row(r.full_name || '—', money(r.remaining_amount) + ' ج.م', 'red')).join('') : empty}</div>
+          <div class="blk"><div class="blk-h">توزيع الدفعات</div>
+            ${batches.length ? batches.map(([b, n]) => row(b, money(n))).join('') : empty}</div>
+          <div class="blk"><div class="blk-h">اختصارات</div>
+            <div class="blk-links">
+              <a class="dt-btn" data-act="go" data-href="#/m">كل المتدربين</a>
+              <a class="dt-btn" data-act="go" data-href="#/u">الجامعات</a>
+              <a class="dt-btn" data-act="go" data-href="#/reports">التقارير</a>
+              <a class="dt-btn" data-act="go" data-href="#/import">استيراد</a>
+              <a class="dt-btn" data-act="go" data-href="#/audit">سجل الحركة</a>
+              <a class="dt-btn" data-act="go" data-href="#/settings">الإعدادات</a>
+            </div></div>
+        </div>`;
+    }
+    if (window.Mf && window.Mf.shell) return window.Mf.shell('home', '<b>الرئيسية</b>', `<div class="pg-wrap">${body}</div>`, true);
+    return V.shell('#/', body, false);
   };
 
   /* ---------- 2) الجامعات ---------- */
