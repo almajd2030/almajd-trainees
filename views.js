@@ -139,13 +139,13 @@
         <div id="quickres" style="margin-top:10px"></div>
       </div>
 
-      <div class="sect"><h2>قاعدة بيانات المنوفية</h2><div class="line"></div></div>
+      <div class="sect"><h2>قاعدة بيانات المتدربين</h2><div class="line"></div></div>
       <div class="grid g2">
-        ${stat('محصّل المنوفية', A.money(st.paid || 0), 'gold')}
+        ${stat('المحصّل', A.money(st.paid || 0), 'gold')}
         ${stat('الباقي', A.money(st.remaining || 0), (st.remaining || 0) > 0 ? 'red' : '')}
       </div>
       <div class="card pad small muted" style="margin-top:8px">
-        ${(st.menoufia || 0).toLocaleString('en-US')} متدرب · ${st.batches || 0} دفعة · ${st.govs || 0} محافظة — افتح «جامعة المنوفية» للقايمة والبحث.
+        ${(st.menoufia || 0).toLocaleString('en-US')} متدرب · ${st.batches || 0} دفعة · ${st.govs || 0} محافظة — افتح «كل المتدربين» للقايمة والبحث.
       </div>
 
       <div class="sect"><h2>الدورات والمبالغ</h2><div class="line"></div><a class="small" href="#/courses">إدارة</a></div>

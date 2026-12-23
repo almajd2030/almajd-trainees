@@ -1,4 +1,4 @@
-/* ================= كونسول إدارة بيانات المتدربين — جامعة المنوفية ================= */
+/* ================= كونسول إدارة بيانات المتدربين — مؤسسة المجد ================= */
 (function () {
   'use strict';
   const V = window.Views, A = window.App, esc = A.esc;
@@ -20,7 +20,7 @@
     { k: 'total_paid', t: 'المدفوع', w: '92px', sort: 1, type: 'num', cls: 'money' },
     { k: 'remaining_amount', t: 'الباقي', w: '86px', sort: 1, type: 'num', cls: 'money' },
     { k: 'certs', t: 'الشهادات', w: '74px', sort: 1, type: 'num' },
-    { k: 'status', t: 'الحالة', w: '90px', sort: 1, filter: 'select' }
+    { k: 'status', t: 'الحالة', w: '124px', sort: 1, filter: 'select' }
   ];
   const GRID = COLS.map(c => c.w).join(' ');
 
@@ -44,7 +44,7 @@
     r._city = A.norm((r.city || '') + ' ' + (r.village || ''));
     r._nid = String(r.national_id || '');
     r._status = rest > 0 ? { t: 'باقي', c: 'warn', rank: 2 }
-      : (paid > 0 ? { t: 'مسدد', c: 'ok', rank: 1 } : { t: 'بدون دفع', c: 'mute', rank: 0 });
+      : (paid > 0 ? { t: 'مسدد', c: 'ok', rank: 1 } : { t: 'مفيش بيانات دفع', c: 'mute', rank: 0 });
     return r;
   }
 
@@ -158,7 +158,7 @@
       if (c.filter === 'text') {
         inner = `<input data-f="${c.k}" placeholder="فلتر" value="${esc((st.f || {})[c.k] || '')}">`;
       } else if (c.filter === 'select') {
-        const opts = c.k === 'status' ? ['مسدد', 'باقي', 'بدون دفع'] : (MF.distinct(c.k) || []);
+        const opts = c.k === 'status' ? ['مسدد', 'باقي', 'مفيش بيانات دفع'] : (MF.distinct(c.k) || []);
         inner = `<select data-f="${c.k}"><option value="">الكل</option>${opts.map(o => `<option value="${esc(o)}"${(st.f || {})[c.k] === o ? ' selected' : ''}>${esc(o || '—')}</option>`).join('')}</select>`;
       }
       return `<div class="c${c.stick != null ? ' stick' : ''}"${stickStyle(c)}>${inner}</div>`;
@@ -189,7 +189,7 @@
       <div class="c money">${r._paid ? fmt(r._paid) : '<span class="zero">0</span>'}</div>
       <div class="c money${r._rest > 0 ? ' rest' : ' zero'}">${r._rest > 0 ? fmt(r._rest) : '0'}</div>
       <div class="c"><span class="dt-cert"><b>${r._certs}</b><i>/4</i></span></div>
-      <div class="c"><span class="dt-st ${st.c}">${st.t}</span></div>
+      <div class="c"><span class="dt-st ${st.c}"${st.c === 'mute' ? ' title="مفيش أي مبالغ مسجّلة على كشف الصف ده"' : ''}>${st.t}</span></div>
     </div>`;
   }
 
@@ -228,7 +228,7 @@
     }
     MF.apply();
     const meta = document.getElementById('dtmeta');
-    if (meta) meta.textContent = fmt(st.rows.length) + ' متدرب · جامعة المنوفية · آخر تحميل ' +
+    if (meta) meta.textContent = fmt(st.rows.length) + ' متدرب · آخر تحميل ' +
       (st.loadedAt ? st.loadedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—');
     const cnt = document.getElementById('dtcount');
     if (cnt) cnt.innerHTML = 'عرض <b>' + fmt(st.view.length) + '</b> من ' + fmt(st.rows.length);
@@ -270,7 +270,7 @@
     const role = (A.roleShort && A.roleShort()) || '';
     const nav = [
       ['#/u', 'uni', '🏛', 'الجامعات'],
-      ['#/m', 'list', '▤', 'متدربو المنوفية'],
+      ['#/m', 'list', '▤', 'كل المتدربين'],
       ['#/reports', 'rep', '📊', 'التقارير'],
       ['#/import', 'imp', '⤓', 'استيراد'],
       ['#/settings', 'set', '⚙', 'الإعدادات'],
@@ -340,11 +340,11 @@
   V.mfList = function () {
     const st = MF.state;
     return shell('list',
-      '<a href="#/u">الجامعات</a> / <b>متدربو جامعة المنوفية</b>',
+      '<a href="#/">الرئيسية</a> / <b>كل المتدربين</b>',
       `<div class="dt-page">
         <div class="dt-head-bar">
           <div>
-            <h1>متدربو جامعة المنوفية</h1>
+            <h1>كل المتدربين</h1>
             <div class="sub" id="dtmeta">${st.rows ? fmt(st.rows.length) + ' متدرب' : 'بيحمّل…'}</div>
           </div>
           <div class="sp"></div>
@@ -490,6 +490,10 @@
     </div>`;
   }
 
+  function uniSetting() {
+    const s = A.state.settings || {};
+    return s.cert_university || '';
+  }
   function uniName(t) {
     const u = (A.state.universities || []).find(x => x.id === t.university_id);
     return u ? u.name : '';
@@ -504,7 +508,7 @@
   V.trainee = function (m) {
     const id = m[1];
     const t = (A.state.byId || {})[id];
-    const crumb = '<a href="#/m">متدربو المنوفية</a> / <b>ملف المتدرب</b>';
+    const crumb = '<a href="#/m">كل المتدربين</a> / <b>ملف المتدرب</b>';
     if (!t) {
       return shell('list', crumb, `<div class="pf"><div class="pf-card"><div class="dt-load">بيحمّل بيانات المتدرب…</div></div></div>`);
     }
@@ -512,7 +516,7 @@
     const certs = certRows(t);
     const rowsCount = certs.length;
     const paid = num(t.total_paid), rest = num(t.remaining_amount);
-    const st = rest > 0 ? { t: 'باقي', c: 'warn' } : (paid > 0 ? { t: 'مسدد', c: 'ok' } : { t: 'بدون دفع', c: 'mute' });
+    const st = rest > 0 ? { t: 'باقي', c: 'warn' } : (paid > 0 ? { t: 'مسدد', c: 'ok' } : { t: 'مفيش بيانات دفع', c: 'mute' });
     const body = `
       <div class="pf">
         <div class="pf-card">
@@ -527,7 +531,7 @@
               <div class="pf-meta">
                 <span>رقم المتدرب: <b><span dir="ltr">${t.source_row != null ? '#' + t.source_row : '—'}</span></b></span>
                 <span class="dot"></span><span>الدفعة: <b>${esc(t.batch || '—')}</b></span>
-                <span class="dot"></span><span>${esc(uniName(t) || 'جامعة المنوفية')}</span>
+                <span class="dot"></span><span>${esc(uniName(t) || uniSetting())}</span>
               </div>
             </div>
             <div class="acts">
@@ -738,7 +742,7 @@
     }
     if (act === 'cs-refresh') { A.render(); return; }
     if (act === 'cs-print') { window.print(); return; }
-    if (act === 'cs-export') { MF.export(st.view.map(i => st.rows[i]), 'متدربين-المنوفية.csv'); return; }
+    if (act === 'cs-export') { MF.export(st.view.map(i => st.rows[i]), 'كل-المتدربين.csv'); return; }
     if (act === 'cs-export-sel') { MF.export(st.rows.filter(r => st.sel.has(r.id)), 'متدربين-محددين.csv'); return; }
     if (act === 'cs-export-one') {
       const t = (A.state.byId || {})[el.dataset.id];
