@@ -299,7 +299,7 @@
     const email = (A.state.user && A.state.user.email) || '';
     const role = (A.roleShort && A.roleShort()) || '';
     const groups = [
-      ['المركز', [['#/u', 'uni', ICO.uni, 'الجامعات'], ['#/m', 'list', ICO.list, 'كل المتدربين']]],
+      ['المركز', [['#/', 'home', ICO.list, 'الرئيسية'], ['#/u', 'uni', ICO.uni, 'الجامعات'], ['#/m', 'list', ICO.list, 'كل المتدربين']]],
       ['التحليلات', [['#/reports', 'rep', ICO.rep, 'التقارير']]],
       ['البيانات', [['#/import', 'imp', ICO.imp, 'استيراد'], ['#/audit', 'audit', ICO.audit, 'سجل الحركة']]],
       ['النظام', [['#/settings', 'set', ICO.set, 'الإعدادات']]]

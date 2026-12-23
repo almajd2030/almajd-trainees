@@ -807,3 +807,7 @@ body.console-mode{background:var(--bg)}
   .pg-wrap .kpi .k:nth-child(4){display:flex}
   .home-blocks{grid-template-columns:1fr}
 }
+/* زراير داخل مساحة فاتحة في أي صفحة */
+.pg-wrap .dt-btn{background:linear-gradient(180deg,#0f1e33,#0a1524);border-color:rgba(56,232,255,.55);color:#dff6ff;box-shadow:0 0 8px rgba(56,232,255,.22)}
+.pg-wrap .dt-btn:hover{background:linear-gradient(180deg,#14283f,#0d1b2e);border-color:var(--cy-300);color:#fff;box-shadow:0 0 14px rgba(56,232,255,.4)}
+.blk-links .dt-btn{font-size:11.5px}
