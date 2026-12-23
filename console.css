@@ -576,11 +576,35 @@ body.console-mode{background:var(--bg)}
   .kpi .k b{font-size:11.5px}
   .pg-head h1{font-size:13px}
 }
-@media(min-width:961px){
-  .pf{display:flex;flex-direction:column}
-  .pf-card{flex:1 1 auto;display:flex;flex-direction:column}
-  .pf-body{flex:1 1 auto}
-}
-@media(min-width:961px){
-  .pf{min-height:calc(100dvh - 84px)}
+
+/* ================= v37: إصلاحات العرض ================= */
+.cs-main{display:flex;flex-direction:column;min-width:0;flex:1;overflow:hidden}
+.dt-page{overflow:hidden;min-width:0}
+.dt-scroll{max-width:100%}
+.dt-inner{max-width:100%}
+/* بلوكات أسفل ملف المتدرب */
+.pf-blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.blk-h{font-size:11.5px;font-weight:800;color:var(--ink);padding:8px 10px;border-bottom:1px solid var(--line-2);background:#fafbfa}
+.bl-row{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;font-size:11.5px;border-bottom:1px solid #f5f7f5}
+.bl-row:last-child{border-bottom:0}
+.bl-row span{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-row b{color:var(--ink);font-variant-numeric:tabular-nums;flex:0 0 auto;font-weight:700}
+.bl-empty{padding:16px 10px;font-size:11.5px;color:var(--muted);text-align:center}
+.bl-note{padding:8px 10px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+@media(max-width:1100px){.pf-blocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pf-blocks{grid-template-columns:1fr}}
+/* موبايل: الأعمدة الأساسية فقط، مفيش خروج بره الشاشة */
+@media(max-width:760px){
+  .dt-head,.dt-filters,.dt-row{grid-template-columns:40px minmax(0,1fr) 60px 76px!important}
+  .dt-inner{min-width:0!important;width:100%!important}
+  .dt-scroll{overflow-x:hidden}
+  .c-chk,.c-governorate_clean,.c-city,.c-phone,.c-qualification,.c-total_paid,.c-remaining_amount,.c-certs{display:none!important}
+  .dt-row .c.name{max-width:none}
+  .kpi{padding:0;overflow:hidden}
+  .kpi .k{padding:0 7px;flex:0 0 auto}
+  .kpi .k:nth-child(4){display:none}
+  .kpi .k span{font-size:9.5px}
+  .kpi .k b{font-size:10.5px}
+  .dt-count{font-size:10px}
 }

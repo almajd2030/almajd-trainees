@@ -144,17 +144,17 @@
   function headHtml() {
     const st = MF.state;
     return `<div class="dt-head dt-grid">${COLS.map(c => {
-      if (c.k === 'chk') return `<div class="c chk"${stickStyle(c)}><input type="checkbox" id="dtselall" title="تحديد الكل"></div>`;
+      if (c.k === 'chk') return `<div class="c chk c-chk"${stickStyle(c)}><input type="checkbox" id="dtselall" title="تحديد الكل"></div>`;
       const on = st.sort.k === c.k;
       const ar = on ? (st.sort.dir > 0 ? '▲' : '▼') : '';
-      return `<div class="c ${c.cls || ''}${c.sort ? ' sortable' : ''}${c.stick != null ? ' stick' : ''}"${stickStyle(c)} data-act="cs-sort" data-k="${c.k}">${esc(c.t)}${ar ? `<span class="ar">${ar}</span>` : ''}</div>`;
+      return `<div class="c c-${c.k} ${c.cls || ''}${c.sort ? ' sortable' : ''}${c.stick != null ? ' stick' : ''}"${stickStyle(c)} data-act="cs-sort" data-k="${c.k}">${esc(c.t)}${ar ? `<span class="ar">${ar}</span>` : ''}</div>`;
     }).join('')}</div>`;
   }
 
   function filterHtml() {
     const st = MF.state;
     return `<div class="dt-filters dt-grid">${COLS.map(c => {
-      if (c.k === 'chk') return `<div class="c chk"${stickStyle(c)}></div>`;
+      if (c.k === 'chk') return `<div class="c chk c-chk"${stickStyle(c)}></div>`;
       let inner = '';
       if (c.filter === 'text') {
         inner = `<input data-f="${c.k}" placeholder="فلتر" value="${esc((st.f || {})[c.k] || '')}">`;
@@ -162,7 +162,7 @@
         const opts = MF.distinct(c.k) || [];
         inner = `<select data-f="${c.k}"><option value="">الكل</option>${opts.map(o => `<option value="${esc(o)}"${(st.f || {})[c.k] === o ? ' selected' : ''}>${esc(o || '—')}</option>`).join('')}</select>`;
       }
-      return `<div class="c${c.stick != null ? ' stick' : ''}"${stickStyle(c)}>${inner}</div>`;
+      return `<div class="c c-${c.k}${c.stick != null ? ' stick' : ''}"${stickStyle(c)}>${inner}</div>`;
     }).join('')}</div>`;
   }
 
@@ -179,18 +179,18 @@
   function rowHtml(r, i) {
     const st = r._status;
     return `<div class="dt-row${i % 2 ? ' alt' : ''}${MF.state.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}">
-      <div class="c chk" style="right:0"><input type="checkbox" data-act="cs-sel" data-id="${r.id}"${MF.state.sel.has(r.id) ? ' checked' : ''}></div>
-      <div class="c idx" style="right:34px">${r.source_row == null ? '' : r.source_row}</div>
-      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}"><span class="nm">${esc(r.full_name || '—')}</span></div>
-      <div class="c stt">${r.needs_review ? `<span class="dt-st rev" title="${esc(r.review_note || 'محتاج مراجعة')}">مراجعة</span>` : `<span class="dt-st ${st.c}" title="${esc(st.t)}">${esc(st.t === 'مفيش بيانات دفع' ? 'مفيش دفع' : st.t)}</span>`}</div>
-      <div class="c">${esc(r.batch || '—')}</div>
-      <div class="c">${esc(r.governorate_clean || '—')}</div>
-      <div class="c">${esc(r.city || '—')}</div>
-      <div class="c"><span class="ph">${esc(r.phone || '—')}</span></div>
-      <div class="c">${esc(r.qualification || '—')}</div>
-      <div class="c money">${r._paid ? fmt(r._paid) : '<span class="zero">0</span>'}</div>
-      <div class="c money${r._rest > 0 ? ' rest' : ' zero'}">${r._rest > 0 ? fmt(r._rest) : '0'}</div>
-      <div class="c"><span class="dt-cert"><b>${r._certs}</b><i>/4</i></span></div>
+      <div class="c chk c-chk" style="right:0"><input type="checkbox" data-act="cs-sel" data-id="${r.id}"${MF.state.sel.has(r.id) ? ' checked' : ''}></div>
+      <div class="c idx c-source_row" style="right:34px">${r.source_row == null ? '' : r.source_row}</div>
+      <div class="c name stick c-full_name" style="right:86px" title="${esc(r.full_name || '')}"><span class="nm">${esc(r.full_name || '—')}</span></div>
+      <div class="c stt c-stt">${r.needs_review ? `<span class="dt-st rev" title="${esc(r.review_note || 'محتاج مراجعة')}">مراجعة</span>` : `<span class="dt-st ${st.c}" title="${esc(st.t)}">${esc(st.t === 'مفيش بيانات دفع' ? 'مفيش دفع' : st.t)}</span>`}</div>
+      <div class="c c-batch">${esc(r.batch || '—')}</div>
+      <div class="c c-governorate_clean">${esc(r.governorate_clean || '—')}</div>
+      <div class="c c-city">${esc(r.city || '—')}</div>
+      <div class="c c-phone"><span class="ph">${esc(r.phone || '—')}</span></div>
+      <div class="c c-qualification">${esc(r.qualification || '—')}</div>
+      <div class="c money c-total_paid">${r._paid ? fmt(r._paid) : '<span class="zero">0</span>'}</div>
+      <div class="c money c-remaining_amount${r._rest > 0 ? ' rest' : ' zero'}">${r._rest > 0 ? fmt(r._rest) : '0'}</div>
+      <div class="c c-certs"><span class="dt-cert"><b>${r._certs}</b><i>/4</i></span></div>
     </div>`;
   }
 
@@ -295,7 +295,7 @@
     filter: sv('<path d="M3 5h18l-7 8v6l-4-2v-4z"/>')
   };
 
-  function shell(active, crumb, body) {
+  function shell(active, crumb, body, noSearch) {
     const email = (A.state.user && A.state.user.email) || '';
     const role = (A.roleShort && A.roleShort()) || '';
     const groups = [
@@ -318,7 +318,7 @@
           <button class="cs-iconbtn only-mob" data-act="cs-menu" title="القائمة">${ICO.menu}</button>
           <div class="cs-crumb">${crumb}</div>
           <div class="sp"></div>
-          <div class="cs-search"><input id="csq" placeholder="بحث سريع…" autocomplete="off"><span class="ic">${ICO.search}</span></div>
+          ${noSearch ? '' : `<div class="cs-search"><input id="csq" placeholder="بحث سريع…" autocomplete="off"><span class="ic">${ICO.search}</span></div>`}
           <button class="cs-iconbtn cs-bell" data-act="cs-bell" title="إشعارات">${ICO.bell}</button>
           <div class="cs-user"><span class="av">${esc(role.charAt(0) || 'م')}</span><span class="nm">${esc(email)}</span></div>
           <button class="cs-iconbtn" data-act="cs-refresh" title="تحديث">${ICO.refresh}</button>
@@ -411,8 +411,28 @@
           </div>
         </div>
         <div class="dt-foot"><span id="dtfoot">—</span><div class="sp"></div><span class="dt-hint">كل السجلات محفوظة على سيرفر المؤسسة — مش بتتخزن على الجهاز</span></div>
-      </div>`);
+      </div>`, true);
   };
+
+
+  function pfBlocks(t) {
+    const certs = certRows(t);
+    const pays = paymentRows(t);
+    const notes = String(t.notes || '').trim();
+    const row = (a, b) => `<div class="bl-row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
+    const empty = '<div class="bl-empty">مفيش بيانات</div>';
+    const courseBox = certs.length ? certs.slice(-3).reverse().map(c => row(c.name, c.from ? A.fmtDate(c.from) : '—')).join('') : empty;
+    const payBox = pays.length ? pays.slice(-3).reverse().map(([k, d, v]) => row(k + (d ? ' — ' + A.fmtDate(d) : ''), fmt(v))).join('') : empty;
+    const certNos = certs.filter(c => c.no);
+    const certBox = certNos.length ? certNos.slice(-3).reverse().map(c => row(c.name, c.no)).join('') : empty;
+    const noteBox = notes ? `<div class="bl-note">${esc(notes.slice(0, 160))}</div>` : empty;
+    return `<div class="pf-blocks">
+      <div class="blk"><div class="blk-h">آخر الدورات</div>${courseBox}</div>
+      <div class="blk"><div class="blk-h">آخر المدفوعات</div>${payBox}</div>
+      <div class="blk"><div class="blk-h">الشهادات</div>${certBox}</div>
+      <div class="blk"><div class="blk-h">الملاحظات</div>${noteBox}</div>
+    </div>`;
+  }
 
   /* ---------------- صفحة الطالب ---------------- */
   const TABS = [
@@ -588,6 +608,7 @@
             ${TABS.map(([k, n]) => `<button data-act="cs-tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}
           </div>
           <div class="pf-body" id="pfbody">${profileTab(t, tab)}</div>
+          ${pfBlocks(t)}
         </div>
         <div id="pfprint" hidden>${TABS.map(([k, n]) => `<div class="pf-sect">${n}</div>${profileTab(t, k)}`).join('')}</div>
       </div>`;
