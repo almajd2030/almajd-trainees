@@ -251,6 +251,7 @@
     const s = A.state;
     const men = (s.universities || []).find(u => u.slug === 'menoufia');
     const batches = rep.by_batch || [], govs = rep.by_gov || [];
+    s.mfrep = { by_batch: batches, by_gov: govs };
     const tot = batches.reduce((x, b) => ({ n: x.n + b.n, paid: x.paid + Number(b.paid), rest: x.rest + Number(b.remaining) }), { n: 0, paid: 0, rest: 0 });
     return V.shell('#/', `
       <div class="pagehead"><a class="btn ghost sm" href="#/u/${men ? men.id : ''}">‹ رجوع</a><h2>تقارير ${men ? esc(men.name) : ''}</h2></div>
@@ -329,7 +330,7 @@
       return;
     }
     if (act === 'rep-export-summary') {
-      const rep = s.rep || {};
+      const rep = s.mfrep || {};
       const batches = rep.by_batch || [], govs = rep.by_gov || [];
       const rows = [];
       const tb = batches.reduce((x, b) => ({ n: x.n + b.n, paid: x.paid + Number(b.paid), rest: x.rest + Number(b.remaining) }), { n: 0, paid: 0, rest: 0 });
