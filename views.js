@@ -113,7 +113,7 @@
   /* ---------------- dashboard ---------------- */
   V.dashboard = function () {
     const s = A.state, t = A.totals();
-    const recent = s.trainees.slice().sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')).slice(0, 6);
+    const st = s.stats || {};
     const rows = s.courses.map(c => {
       const st = A.courseStats(c.id);
       return `<tr><td>${esc(c.name)}</td><td>${st.count}</td><td>${A.money(st.due)}</td><td>${A.money(st.paid)}</td><td class="${st.rest > 0 ? '' : 'muted'}">${A.money(st.rest)}</td></tr>`;
@@ -139,15 +139,13 @@
         <div id="quickres" style="margin-top:10px"></div>
       </div>
 
-      <div class="sect"><h2>آخر اللي اتضاف</h2><div class="line"></div><a class="small" href="#/trainees">الكل</a></div>
-      <div class="card list">
-        ${recent.length ? recent.map(t => `
-          <button class="item" data-act="open-trainee" data-id="${t.id}">
-            <div class="avatar">${esc((t.full_name || '?').trim().charAt(0))}</div>
-            <div class="main"><div class="name">${esc(t.full_name)}</div>
-              <div class="sub">${t.code ? 'رقم ' + esc(t.code) + ' · ' : ''}${esc(t.governorate || t.address || '')}</div></div>
-            <span class="chip grey">${A.enrollmentsOf(t.id).length} دورة</span>
-          </button>`).join('') : '<div class="empty">مفيش متدربين لسه</div>'}
+      <div class="sect"><h2>قاعدة بيانات المنوفية</h2><div class="line"></div></div>
+      <div class="grid g2">
+        ${stat('محصّل المنوفية', A.money(st.paid || 0), 'gold')}
+        ${stat('الباقي', A.money(st.remaining || 0), (st.remaining || 0) > 0 ? 'red' : '')}
+      </div>
+      <div class="card pad small muted" style="margin-top:8px">
+        ${(st.menoufia || 0).toLocaleString('en-US')} متدرب · ${st.batches || 0} دفعة · ${st.govs || 0} محافظة — افتح «جامعة المنوفية» للقايمة والبحث.
       </div>
 
       <div class="sect"><h2>الدورات والمبالغ</h2><div class="line"></div><a class="small" href="#/courses">إدارة</a></div>

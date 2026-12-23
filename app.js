@@ -105,9 +105,17 @@
   };
 
   App.totals = function () {
+    const st = App.state.stats || {};
     const due = App.state.enrollments.reduce((s, e) => s + App.num(e.fee_due), 0);
     const paid = App.state.payments.reduce((s, p) => s + App.num(p.amount), 0);
-    return { trainees: App.state.trainees.length, courses: App.state.courses.length, due, paid, rest: due - paid, certs: App.state.certs.length };
+    return {
+      trainees: st.trainees != null ? st.trainees : (App.state.trainees || []).length,
+      courses: st.courses != null ? st.courses : App.state.courses.length,
+      due, paid, rest: due - paid,
+      certs: st.certs != null ? st.certs : App.state.certs.length,
+      menoufiaPaid: st.paid || 0,
+      menoufiaRest: st.remaining || 0
+    };
   };
 
   /* ---------------- data ---------------- */
@@ -131,9 +139,8 @@
       const r = await sb.rpc('tr_my_role');
       App.state.role = r.error ? null : (r.data || null);
     }
-    const [settings, trainees, courses, enrollments, payments, certs] = await Promise.all([
+    const [settings, courses, enrollments, payments, certs] = await Promise.all([
       sb.from('tr_settings').select('*').eq('id', 1).maybeSingle(),
-      fetchAll('tr_trainees', 'code'),
       fetchAll('tr_courses', 'created_at'),
       fetchAll('tr_enrollments', 'created_at'),
       fetchAll('tr_payments', 'created_at'),
@@ -141,11 +148,13 @@
     ]);
     if (settings.error) throw settings.error;
     App.state.settings = settings.data || { id: 1 };
-    App.state.trainees = trainees;
     App.state.courses = courses;
     App.state.enrollments = enrollments;
     App.state.payments = payments;
     App.state.certs = certs;
+    // المتدربون: بيتحملوا صفحة بصفحة من السيرفر (7492 صف)
+    const st = await sb.rpc('tr_stats');
+    App.state.stats = st.error ? null : st.data;
     if (App.isAdmin()) {
       try {
         App.state.admins = await fetchAll('tr_admins');
@@ -154,11 +163,6 @@
       } catch (e) { /* السجل للمدير بس */ }
     }
     App.state.loadedAt = new Date();
-    try {
-      localStorage.setItem('mjd_tr_cache', JSON.stringify({
-        at: Date.now(), settings: App.state.settings, trainees, courses, enrollments, payments, certs
-      }));
-    } catch (e) { /* cache اختياري */ }
   };
 
   function restoreCache() {
