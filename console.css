@@ -631,3 +631,8 @@ body.console-mode{background:var(--bg)}
   .c-batch{font-size:11.5px}
   .c-stt .dt-st{font-size:9px;padding:1px 4px}
 }
+@media(max-width:760px){
+  .dt-head,.dt-filters,.dt-row{grid-template-columns:38px minmax(0,1fr) 92px!important}
+  .c-batch{display:none!important}
+  .c-stt .dt-st{font-size:9.5px;padding:1px 5px;white-space:nowrap}
+}
