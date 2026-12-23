@@ -165,20 +165,10 @@
     App.state.loadedAt = new Date();
   };
 
+  /* مفيش أي كاش لبيانات المتدربين على الجهاز: البيانات بتتقرأ من السيرفر بجلسة مسجّلة فقط */
   function restoreCache() {
-    try {
-      const raw = localStorage.getItem('mjd_tr_cache');
-      if (!raw) return false;
-      const c = JSON.parse(raw);
-      App.state.settings = c.settings;
-      App.state.trainees = c.trainees || [];
-      App.state.courses = c.courses || [];
-      App.state.enrollments = c.enrollments || [];
-      App.state.payments = c.payments || [];
-      App.state.certs = c.certs || [];
-      App.state.loadedAt = new Date(c.at);
-      return true;
-    } catch (e) { return false; }
+    try { localStorage.removeItem('mjd_tr_cache'); } catch (e) {}
+    return false;
   }
 
   /* ---------------- mutations ---------------- */

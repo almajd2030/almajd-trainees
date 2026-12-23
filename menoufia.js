@@ -386,19 +386,6 @@
     if (tm && !(A.state.byId || {})[tm[1]]) {
       A.fetchTrainee(tm[1]).then(() => A.render()).catch(e => A.toast(e.message, true));
     }
-    // قوايم الفلاتر
-    if (!A.state.govList || !A.state.batchList) {
-      (async () => {
-        try {
-          const [b, g] = await Promise.all([
-            A.sb.from('tr_by_batch_v').select('*').order('n', { ascending: false }),
-            A.sb.from('tr_by_gov_v').select('*').order('n', { ascending: false })
-          ]);
-          A.state.govList = (g.data || []).map(x => x.k).filter(k => k && k !== 'غير محدد');
-          A.state.batchList = (b.data || []).map(x => x.k).filter(k => k && k !== 'غير محدد');
-        } catch (e) {}
-      })();
-    }
   };
 
   function wireList() {
