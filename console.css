@@ -626,3 +626,8 @@ body.console-mode{background:var(--bg)}
   .bl-empty{flex:1 1 auto;display:grid;place-items:center}
   .bl-note{flex:1 1 auto}
 }
+@media(max-width:760px){
+  .dt-head,.dt-filters,.dt-row{grid-template-columns:38px minmax(0,1fr) 62px 84px!important}
+  .c-batch{font-size:11.5px}
+  .c-stt .dt-st{font-size:9px;padding:1px 4px}
+}
