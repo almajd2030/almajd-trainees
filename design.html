@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام التصميم — المجد للتدريب</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --nv-900:#04070f; --nv-800:#070d1b; --nv-700:#0b1526; --nv-600:#101d33;
+  --cy-400:#38e8ff; --cy-300:#7ef0ff; --cy-500:#12c8e6;
+  --bl-500:#2b6cff; --bl-400:#3f8bff;
+  --ink:#e8f4ff; --ink-2:#a9c4dd; --muted:#7fa6c9;
+  --gold:#ffd76a; --red:#ff8f6b;
+  --glow-cy:0 0 12px rgba(56,232,255,.42), 0 0 2px rgba(56,232,255,.75);
+  --glow-strong:0 0 0 1px rgba(126,240,255,.45) inset, 0 0 20px rgba(56,232,255,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#0a1a33 0%,#050a16 55%,#03060d 100%);
+  color:var(--ink);font-family:"Cairo","Tajawal",system-ui,sans-serif;min-height:100vh;padding:24px 16px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+.lead{color:var(--muted);font-size:13px;margin:0 0 22px}
+h2{font-size:14px;margin:26px 0 10px;color:var(--cy-300);font-weight:800;letter-spacing:.2px}
+.grid{display:grid;gap:10px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:linear-gradient(180deg,rgba(11,21,38,.92),rgba(7,13,27,.96));
+  border:1px solid rgba(56,232,255,.22);border-radius:12px;padding:14px;box-shadow:0 0 16px rgba(56,232,255,.10)}
+.sw{border-radius:10px;padding:12px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(255,255,255,.08)}
+.sw b{font-size:12px;font-weight:800}
+.sw code{font-size:11px;color:var(--ink-2);direction:ltr;unicode-bidi:embed}
+/* أزرار */
+.btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:9px;
+  font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink);
+  background:linear-gradient(180deg,rgba(56,232,255,.12),rgba(43,108,255,.08));
+  border:1px solid rgba(56,232,255,.5);
+  box-shadow:0 0 10px rgba(56,232,255,.22), inset 0 0 10px rgba(56,232,255,.08);
+  transition:box-shadow .15s,border-color .15s,background .15s,color .15s}
+.btn:hover{border-color:var(--cy-300);box-shadow:0 0 16px rgba(56,232,255,.42), inset 0 0 14px rgba(56,232,255,.16)}
+.btn.on{background:linear-gradient(180deg,rgba(56,232,255,.34),rgba(43,108,255,.42));border-color:var(--cy-300);box-shadow:var(--glow-strong)}
+.btn.primary{background:linear-gradient(180deg,rgba(56,232,255,.26),rgba(43,108,255,.34));border-color:var(--cy-300);
+  box-shadow:0 0 16px rgba(56,232,255,.42), inset 0 0 16px rgba(56,232,255,.18)}
+.btn.ghost{background:transparent;border-color:rgba(56,232,255,.28);color:var(--ink-2);box-shadow:none}
+.btn.sm{height:28px;padding:0 10px;font-size:11.5px;border-radius:7px}
+.btn[disabled]{opacity:.42;box-shadow:none;border-color:rgba(56,232,255,.22);cursor:not-allowed}
+.btn .ico{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--cy-500),var(--bl-500));color:#02121c;font-size:11px;font-weight:900}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:11px;color:var(--muted);margin:12px 0 6px;font-weight:700}
+/* كارت */
+.card{background:linear-gradient(180deg,rgba(11,21,38,.9),rgba(7,13,27,.96));border:1px solid rgba(56,232,255,.28);
+  border-radius:12px;padding:12px 14px;box-shadow:0 0 16px rgba(56,232,255,.12)}
+.card .k{font-size:11px;color:var(--muted);font-weight:700}
+.card .v{font-size:19px;font-weight:900;margin-top:3px}
+.card .v small{font-size:11px;color:var(--muted);font-weight:700}
+.card.cyan{border-color:rgba(56,232,255,.5);box-shadow:0 0 20px rgba(56,232,255,.22)}
+/* تابات */
+.tabs{display:flex;gap:2px;border-bottom:1px solid rgba(56,232,255,.18);padding:0 4px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-2);
+  font-family:inherit;font-size:12.5px;font-weight:700;padding:9px 12px;cursor:pointer}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--cy-400);box-shadow:0 2px 0 var(--cy-400)}
+.tabs button:hover{color:var(--cy-300)}
+/* شرائح حالة */
+.chip{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:5px;font-size:10.5px;font-weight:800}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.chip.ok{background:rgba(56,232,255,.14);color:var(--cy-300)}
+.chip.warn{background:rgba(255,215,106,.14);color:var(--gold)}
+.chip.mute{background:rgba(255,255,255,.07);color:var(--ink-2)}
+.chip.rev{background:rgba(255,143,107,.14);color:var(--red)}
+/* إدخال */
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.field input,.field select{width:100%;height:32px;border-radius:8px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(56,232,255,.3);color:var(--ink);font-family:inherit;font-size:12.5px;padding:0 9px}
+.field input:focus{outline:none;border-color:var(--cy-300);box-shadow:var(--glow-cy)}
+/* جدول */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid rgba(56,232,255,.10)}
+th{font-size:11px;font-weight:800;color:var(--cy-300);background:rgba(56,232,255,.06)}
+tr.sel td{background:rgba(56,232,255,.10);box-shadow:inset 0 0 0 1px rgba(56,232,255,.3)}
+.note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>نظام التصميم — مؤسسة المجد للتدريب</h1>
+  <p class="lead">مرجع واحد للون والشكل: كحلي غامق متدرّج + أزرق نيون سماوي في الحدود والأيقونات + أزرق كهربي في التدرجات. الكثافة والترتيب زي ما هما.</p>
+
+  <h2>البالِت</h2>
+  <div class="grid g4">
+    <div class="sw" style="background:#04070f"><b>خلفية عميقة</b><code>#04070f</code></div>
+    <div class="sw" style="background:#070d1b"><b>سطح غامق</b><code>#070d1b</code></div>
+    <div class="sw" style="background:#0b1526"><b>لوح</b><code>#0b1526</code></div>
+    <div class="sw" style="background:#101d33"><b>لوح مرتفع</b><code>#101d33</code></div>
+    <div class="sw" style="background:#38e8ff;color:#02121c"><b>نيون سماوي</b><code>#38e8ff</code></div>
+    <div class="sw" style="background:#7ef0ff;color:#02121c"><b>نيون فاتح</b><code>#7ef0ff</code></div>
+    <div class="sw" style="background:#12c8e6;color:#02121c"><b>سماوي غامق</b><code>#12c8e6</code></div>
+    <div class="sw" style="background:#2b6cff"><b>أزرق كهربي</b><code>#2b6cff</code></div>
+    <div class="sw" style="background:#3f8bff"><b>أزرق كهربي فاتح</b><code>#3f8bff</code></div>
+    <div class="sw" style="background:#ffd76a;color:#3a2a00"><b>ذهبي (تفاصيل)</b><code>#ffd76a</code></div>
+    <div class="sw" style="background:#ff8f6b;color:#3a1200"><b>تحذير</b><code>#ff8f6b</code></div>
+    <div class="sw" style="background:#e8f4ff;color:#0a1626"><b>نص أساسي</b><code>#e8f4ff</code></div>
+  </div>
+
+  <h2>الأزرار وحالاتها</h2>
+  <div class="panel">
+    <div class="lbl">أساسي</div>
+    <div class="row">
+      <button class="btn primary"><span class="ico">＋</span> إضافة متدرب</button>
+      <button class="btn primary on"><span class="ico">＋</span> مختار</button>
+      <button class="btn primary" disabled><span class="ico">＋</span> معطّل</button>
+    </div>
+    <div class="lbl">ثانوي</div>
+    <div class="row">
+      <button class="btn">تصدير CSV</button>
+      <button class="btn on">مفلتر</button>
+      <button class="btn" disabled>تصدير المحدد</button>
+    </div>
+    <div class="lbl">خفيف وأحجام صغيرة</div>
+    <div class="row">
+      <button class="btn ghost">إلغاء</button>
+      <button class="btn sm">فلتر</button>
+      <button class="btn sm on">فلتر شغّال</button>
+      <button class="btn sm" disabled>فلتر</button>
+    </div>
+    <p class="note">القاعدة: خلفية زرار متدرجة خفيفة + حد نيون 1px + هالة 10px. hover يزوّد الهالة، active/selected يضيف حد داخلي مضيء، معطّل يشيل الهالة ويهبط الشفافية لـ 42%.</p>
+  </div>
+
+  <h2>الكروت والأرقام</h2>
+  <div class="grid g4">
+    <div class="card"><div class="k">إجمالي المتدربين</div><div class="v">8,302</div></div>
+    <div class="card cyan"><div class="k">محصّل</div><div class="v">10,942,440 <small>ج.م</small></div></div>
+    <div class="card"><div class="k">باقي</div><div class="v" style="color:var(--red)">464,095 <small>ج.م</small></div></div>
+    <div class="card"><div class="k">شهادات</div><div class="v" style="color:var(--cy-300)">23,034</div></div>
+  </div>
+
+  <h2>التابات وشرائح الحالة</h2>
+  <div class="panel" style="padding:0">
+    <div class="tabs">
+      <button class="on">البيانات الشخصية</button>
+      <button>جهة الاتصال</button>
+      <button>المدفوعات</button>
+      <button>الدورات والشهادات</button>
+    </div>
+    <div style="padding:12px" class="row">
+      <span class="chip ok">مسدد</span>
+      <span class="chip warn">باقي</span>
+      <span class="chip mute">مفيش دفع</span>
+      <span class="chip rev">مراجعة</span>
+    </div>
+  </div>
+
+  <h2>حقول الإدخال</h2>
+  <div class="panel">
+    <div class="field"><label>اسم المستخدم أو الإيميل</label><input value="Mahmoud"></div>
+    <div class="field"><label>الحالة</label><select><option>كل الحالات</option></select></div>
+  </div>
+
+  <h2>جدول بيانات (نفس كثافة النظام)</h2>
+  <div class="panel" style="padding:0">
+    <table>
+      <thead><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>الدفعة</th><th>الباقي</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>إيهاب ملك لاجي ميخائيل</td><td><span class="chip ok">مسدد</span></td><td>2015-2016</td><td>0</td></tr>
+        <tr class="sel"><td>2</td><td>ابتسام السيد احمد عزت السيد</td><td><span class="chip warn">باقي</span></td><td>2014-2015</td><td>490</td></tr>
+        <tr><td>3</td><td>ابتسام السيد حسن شعبان</td><td><span class="chip mute">مفيش دفع</span></td><td>2022-2023</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">التطبيق: السايدبار والشريط العلوي وشريط الأرقام والتولبار غامقين، والجريد الأبيض فاضل فاتح ومقروء — عشان الإضاءة تبان من غير ما تتعب العين على ٨٣٠٢ صف.</p>
+</div>
+</body>
+</html>

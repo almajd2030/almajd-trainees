@@ -694,3 +694,107 @@ body.console-mode{background:var(--bg)}
 .login .card .field label{font-size:11px}
 .login .card input{height:34px;font-size:13px}
 .login .btn.block{height:36px;background:var(--brand);color:#fff}
+/* ================= v46: اللغة البصرية النيون (من صورة محمود) ================= */
+:root{
+  --nv-900:#04070f; --nv-800:#070d1b; --nv-700:#0b1526; --nv-600:#101d33;
+  --cy-400:#38e8ff; --cy-300:#7ef0ff; --cy-500:#12c8e6;
+  --bl-500:#2b6cff; --bl-400:#3f8bff;
+  --ink-dark:#e8f4ff; --ink-dark-2:#a9c4dd;
+  --glow-cy:0 0 12px rgba(56,232,255,.42), 0 0 2px rgba(56,232,255,.75);
+  --glow-cy-strong:0 0 0 1px rgba(126,240,255,.45) inset, 0 0 20px rgba(56,232,255,.5);
+  --glow-bl:0 0 18px rgba(43,108,255,.45);
+}
+/* السايدبار والشريط العلوي غامقين */
+.cs-side{background:linear-gradient(180deg,#050a16 0%,#071022 55%,#0a1830 100%);border-inline-start:1px solid rgba(56,232,255,.12)}
+.cs-brand{border-bottom:1px solid rgba(56,232,255,.14)}
+.cs-brand .s{color:#7fa6c9}
+.cs-nav .grp{color:#5f88ad}
+.cs-nav a{color:#b7cfe4}
+.cs-nav a:hover{background:rgba(56,232,255,.10);color:#eaf9ff}
+.cs-nav a.on{background:rgba(56,232,255,.16);color:#eaf9ff;box-shadow:0 0 14px rgba(56,232,255,.22) inset}
+.cs-nav a.on::before{background:var(--cy-400);box-shadow:0 0 10px var(--cy-400)}
+.cs-side .foot{color:#5f88ad;border-top:1px solid rgba(56,232,255,.12)}
+/* الشريط العلوي ورأس الصفحة */
+.cs-top{background:linear-gradient(180deg,#08111f,#0a1626);border-bottom:1px solid rgba(56,232,255,.18)}
+.cs-crumb{color:#8fb0cc}
+.cs-crumb b{color:#eaf9ff}
+.cs-crumb a{color:#8fb0cc}
+.cs-search input{background:rgba(255,255,255,.06);border:1px solid rgba(56,232,255,.28);color:#eaf9ff}
+.cs-search input::placeholder{color:#7fa6c9}
+.cs-search .ic{color:#63a9c9}
+.cs-iconbtn{color:#a9c4dd;border-color:transparent}
+.cs-iconbtn:hover{background:rgba(56,232,255,.12);border-color:rgba(56,232,255,.35);color:#eaf9ff}
+.cs-user{color:#a9c4dd}
+.cs-user .av{background:linear-gradient(180deg,var(--cy-500),var(--bl-500));color:#02121c;box-shadow:var(--glow-cy)}
+.cs-bell i{background:var(--cy-400);box-shadow:0 0 8px var(--cy-400)}
+.pg-head{background:linear-gradient(180deg,#08111f,#0a1626);border-bottom:1px solid rgba(56,232,255,.16)}
+.pg-head h1{color:#eaf9ff}
+.pg-head .sub{color:#8fb0cc}
+/* شريط الأرقام */
+.kpi{background:linear-gradient(180deg,#0a1626,#0b1a2c);border-bottom:1px solid rgba(56,232,255,.16)}
+.kpi .k{border-inline-start:1px solid rgba(56,232,255,.12)}
+.kpi .k span{color:#8fb0cc}
+.kpi .k b{color:#eaf9ff}
+.kpi .k.gold b{color:#ffd76a}
+.kpi .k.red b{color:#ff8f6b}
+.kpi .k.teal b{color:var(--cy-300)}
+/* التولبار */
+.dt-toolbar{background:linear-gradient(180deg,#0b1a2c,#0a1626);border-bottom:1px solid rgba(56,232,255,.14)}
+.dt-search input{background:rgba(255,255,255,.05);border:1px solid rgba(56,232,255,.25);color:#eaf9ff}
+.dt-search input::placeholder{color:#7fa6c9}
+.dt-search .ic{color:#63a9c9}
+.dt-toolbar select{background:rgba(255,255,255,.05);border:1px solid rgba(56,232,255,.25);color:#dcecfb}
+.dt-count{color:#8fb0cc}
+.dt-count b{color:#eaf9ff}
+/* الأزرار المضيئة */
+.dt-btn,.pg-wrap .btn{
+  background:linear-gradient(180deg,rgba(56,232,255,.12),rgba(43,108,255,.08));
+  border:1px solid rgba(56,232,255,.5);color:#eaf9ff;
+  box-shadow:0 0 10px rgba(56,232,255,.22), inset 0 0 10px rgba(56,232,255,.08);
+  transition:box-shadow .15s,border-color .15s,background .15s;
+}
+.dt-btn:hover,.pg-wrap .btn:hover{border-color:var(--cy-300);box-shadow:0 0 16px rgba(56,232,255,.42), inset 0 0 14px rgba(56,232,255,.16);color:#fff}
+.dt-btn:active,.pg-wrap .btn:active{box-shadow:var(--glow-cy-strong);border-color:var(--cy-300)}
+.dt-btn.primary,.pg-wrap .btn.block{
+  background:linear-gradient(180deg,rgba(56,232,255,.26),rgba(43,108,255,.34));
+  border-color:var(--cy-300);color:#fff;box-shadow:0 0 16px rgba(56,232,255,.42), inset 0 0 16px rgba(56,232,255,.18);
+}
+.dt-btn.on{background:linear-gradient(180deg,rgba(56,232,255,.34),rgba(43,108,255,.42));border-color:var(--cy-300);color:#fff;box-shadow:var(--glow-cy-strong)}
+.dt-btn[disabled],.dt-btn:disabled{opacity:.42;box-shadow:none;border-color:rgba(56,232,255,.22)}
+/* زراير على خلفية فاتحة (داخل الجريد الأبيض) */
+.dt-page .dt-btn,.pf-card .dt-btn{background:linear-gradient(180deg,#0f1e33,#0a1524);border-color:rgba(56,232,255,.55);color:#dff6ff;box-shadow:0 0 8px rgba(56,232,255,.25)}
+.dt-page .dt-btn.primary,.pf-card .dt-btn.primary{background:linear-gradient(180deg,#1b3f6b,#123055);border-color:var(--cy-300);color:#fff;box-shadow:0 0 12px rgba(56,232,255,.35)}
+/* التابات */
+.pf-tabs{background:linear-gradient(180deg,#0a1626,#0b1a2c);border:1px solid rgba(56,232,255,.16);border-bottom:0}
+.pf-tabs button{color:#a9c4dd}
+.pf-tabs button.on{color:#eaf9ff;border-bottom-color:var(--cy-400);box-shadow:0 2px 0 var(--cy-400)}
+/* الصف المختار */
+.dt-row.sel{background:rgba(56,232,255,.10);box-shadow:inset 0 0 0 1px rgba(56,232,255,.35)}
+.dt-row.sel:hover{background:rgba(56,232,255,.14)}
+/* الكروت والبلوكات: حواف مضيئة خفيفة */
+.blk,.pg-wrap .card,.pf-card{border:1px solid rgba(56,232,255,.22);box-shadow:0 0 14px rgba(56,232,255,.10)}
+.blk-h{background:linear-gradient(180deg,#0a1626,#0b1a2c);color:#eaf9ff;border-bottom:1px solid rgba(56,232,255,.16)}
+.bl-row{border-bottom:1px solid #eef2f6}
+.bl-empty{color:var(--muted)}
+.blk-f a{color:#0e6d8a}
+/* الجريد يفضل فاتح ومقروء */
+.dt-scroll,.dt-page{background:#fff}
+.dt-head{background:#f2f7fa;border-bottom:1px solid #d8e6ee}
+.dt-head .c{color:#33566b}
+.dt-row{background:#fff;border-bottom:1px solid #eef2f6}
+.dt-row:hover{background:#f2fbff}
+.dt-foot{background:linear-gradient(180deg,#0a1626,#08111f);border-top:1px solid rgba(56,232,255,.16);color:#8fb0cc}
+.dt-foot b{color:#eaf9ff}
+.dt-foot .dt-hint{color:#7fa6c9}
+/* شاشة الدخول */
+.login{background:radial-gradient(120% 90% at 50% 0%,#0a1a33 0%,#050a16 60%,#03060d 100%)}
+.login .card{background:linear-gradient(180deg,rgba(11,21,38,.96),rgba(7,13,27,.98));border:1px solid rgba(56,232,255,.35);box-shadow:0 0 28px rgba(56,232,255,.18),0 20px 50px rgba(0,0,0,.5)}
+.login h1{color:#eaf9ff}
+.login .card label{color:#a9c4dd}
+.login .card input{background:rgba(255,255,255,.06);border:1px solid rgba(56,232,255,.3);color:#eaf9ff}
+.login .card .hint{color:#7fa6c9}
+.login .link-light{color:var(--cy-300)}
+/* السايدبار والهيدر على الموبايل */
+@media(max-width:960px){
+  .cs-side.open{box-shadow:-8px 0 30px rgba(56,232,255,.25)}
+}
