@@ -554,7 +554,7 @@ body.console-mode{background:var(--bg)}
 .dt-inner{min-width:940px}
 .only-mob{display:none}
 @media(max-width:960px){
-  .cs-side{position:fixed;inset-block:0;inset-inline-end:0;z-index:60;transform:translateX(110%);transition:transform .18s ease;width:230px;flex:0 0 230px;height:100dvh}
+  .cs-side{position:fixed;inset-block:0;inset-inline-start:0;z-index:60;transform:translateX(110%);transition:transform .18s ease;width:230px;flex:0 0 230px;height:100dvh}
   .cs-side.open{transform:none;box-shadow:-8px 0 24px rgba(0,0,0,.18)}
   .cs{flex-direction:row}
   .only-mob{display:grid}
