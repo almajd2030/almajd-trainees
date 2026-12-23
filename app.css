@@ -318,3 +318,14 @@ table.t th{color:var(--muted);font-weight:700;font-size:12px}
 
 .splash .btn{background:rgba(255,255,255,.95);color:#0f6b5c;box-shadow:0 10px 24px rgba(0,0,0,.22)}
 .splash p.muted{color:rgba(255,255,255,.8)}
+
+/* تحسينات الموبايل: أرقام الكروت والتابات والجداول */
+@media(max-width:430px){
+  .stat .v{font-size:17px;line-height:1.35}
+  .stat .v small{display:block;font-size:10.5px;font-weight:600}
+  .stat{padding:10px 11px}
+  .stat .k{font-size:11px}
+  .tabs button{flex:0 0 auto;font-size:13px;padding:9px 10px}
+  .tabs{gap:2px}
+}
+.scrollx table.t th,.scrollx table.t td{white-space:nowrap}
