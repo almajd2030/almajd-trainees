@@ -3,7 +3,7 @@
   'use strict';
   const V = window.Views, A = window.App, esc = A.esc;
   const MF = window.Mf = {};
-  const ROW_H = 40;
+  const ROW_H = 34;
 
   const COURSE_NAMES = ['الإسعافات الأولية', 'مكافحة العدوى', 'الأمومة', 'دورة رابعة'];
 
@@ -19,8 +19,7 @@
     { k: 'qualification', t: 'المؤهل', w: '94px', sort: 1, filter: 'select' },
     { k: 'total_paid', t: 'المدفوع', w: '92px', sort: 1, type: 'num', cls: 'money' },
     { k: 'remaining_amount', t: 'الباقي', w: '86px', sort: 1, type: 'num', cls: 'money' },
-    { k: 'certs', t: 'الشهادات', w: '74px', sort: 1, type: 'num' },
-    { k: 'status', t: 'الحالة', w: '124px', sort: 1, filter: 'select' }
+    { k: 'certs', t: 'الشهادات', w: '74px', sort: 1, type: 'num' }
   ];
   const GRID = COLS.map(c => c.w).join(' ');
 
@@ -158,7 +157,7 @@
       if (c.filter === 'text') {
         inner = `<input data-f="${c.k}" placeholder="فلتر" value="${esc((st.f || {})[c.k] || '')}">`;
       } else if (c.filter === 'select') {
-        const opts = c.k === 'status' ? ['مسدد', 'باقي', 'مفيش بيانات دفع'] : (MF.distinct(c.k) || []);
+        const opts = MF.distinct(c.k) || [];
         inner = `<select data-f="${c.k}"><option value="">الكل</option>${opts.map(o => `<option value="${esc(o)}"${(st.f || {})[c.k] === o ? ' selected' : ''}>${esc(o || '—')}</option>`).join('')}</select>`;
       }
       return `<div class="c${c.stick != null ? ' stick' : ''}"${stickStyle(c)}>${inner}</div>`;
@@ -180,7 +179,7 @@
     return `<div class="dt-row${i % 2 ? ' alt' : ''}${MF.state.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}">
       <div class="c chk" style="right:0"><input type="checkbox" data-act="cs-sel" data-id="${r.id}"${MF.state.sel.has(r.id) ? ' checked' : ''}></div>
       <div class="c idx" style="right:34px">${r.source_row == null ? '' : r.source_row}</div>
-      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}">${r.needs_review ? `<span class="dt-rev" title="${esc(r.review_note || 'محتاج مراجعة')}">!</span>` : ''}${esc(r.full_name || '—')}</div>
+      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}">${r.needs_review ? `<span class="dt-rev" title="${esc(r.review_note || 'محتاج مراجعة')}">!</span>` : ''}<span class="nm">${esc(r.full_name || '—')}</span><span class="dt-st ${st.c}" title="${esc(st.t)}">${esc(st.t === 'مفيش بيانات دفع' ? 'مفيش دفع' : st.t)}</span></div>
       <div class="c">${esc(r.batch || '—')}</div>
       <div class="c">${esc(r.governorate_clean || '—')}</div>
       <div class="c">${esc(r.city || '—')}</div>
@@ -189,7 +188,6 @@
       <div class="c money">${r._paid ? fmt(r._paid) : '<span class="zero">0</span>'}</div>
       <div class="c money${r._rest > 0 ? ' rest' : ' zero'}">${r._rest > 0 ? fmt(r._rest) : '0'}</div>
       <div class="c"><span class="dt-cert"><b>${r._certs}</b><i>/4</i></span></div>
-      <div class="c"><span class="dt-st ${st.c}"${st.c === 'mute' ? ' title="مفيش أي مبالغ مسجّلة على كشف الصف ده"' : ''}>${st.t}</span></div>
     </div>`;
   }
 
@@ -230,6 +228,19 @@
     const meta = document.getElementById('dtmeta');
     if (meta) meta.textContent = fmt(st.rows.length) + ' متدرب · آخر تحميل ' +
       (st.loadedAt ? st.loadedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—');
+    const rowsAll = st.rows || [];
+    const kT = document.getElementById('kpiTotal'), kP = document.getElementById('kpiPaid'),
+      kR = document.getElementById('kpiRest'), kC = document.getElementById('kpiCerts');
+    if (kT && rowsAll.length) {
+      let paid = 0, rest = 0, certs = 0;
+      for (let i = 0; i < rowsAll.length; i++) { paid += rowsAll[i]._paid || 0; rest += rowsAll[i]._rest || 0; certs += rowsAll[i]._certs || 0; }
+      kT.textContent = fmt(rowsAll.length);
+      kP.textContent = fmt(paid) + ' ج.م';
+      kR.textContent = fmt(rest) + ' ج.م';
+      kC.textContent = fmt(certs);
+    }
+    const ss = document.getElementById('dtstatus');
+    if (ss) ss.value = (st.f && st.f.status) || '';
     const cnt = document.getElementById('dtcount');
     if (cnt) cnt.innerHTML = 'عرض <b>' + fmt(st.view.length) + '</b> من ' + fmt(st.rows.length);
     const rv = document.getElementById('dtrevn');
@@ -287,6 +298,8 @@
         <div class="cs-top">
           <div class="cs-crumb">${crumb}</div>
           <div class="sp"></div>
+          <div class="cs-search"><input id="csq" placeholder="بحث سريع…" autocomplete="off"><span class="ic">⌕</span></div>
+          <button class="cs-iconbtn cs-bell" data-act="cs-bell" title="إشعارات">🔔<i></i></button>
           <div class="cs-user"><span class="av">${esc(role.charAt(0) || 'م')}</span><span class="nm">${esc(email)}</span></div>
           <button class="cs-iconbtn" data-act="cs-refresh" title="تحديث">↻</button>
         </div>
@@ -342,22 +355,26 @@
     return shell('list',
       '<a href="#/">الرئيسية</a> / <b>كل المتدربين</b>',
       `<div class="dt-page">
-        <div class="dt-head-bar">
-          <div>
-            <h1>كل المتدربين</h1>
-            <div class="sub" id="dtmeta">${st.rows ? fmt(st.rows.length) + ' متدرب' : 'بيحمّل…'}</div>
-          </div>
+        <div class="pg-head">
+          <h1>كل المتدربين <span class="sub" id="dtmeta">${st.rows ? fmt(st.rows.length) + ' متدرب' : 'بيحمّل…'}</span></h1>
           <div class="sp"></div>
-          <div class="acts">
+          <div class="pg-acts">
             <button class="dt-btn" data-act="cs-export">تصدير CSV</button>
             <button class="dt-btn primary" id="dtexpsel" data-act="cs-export-sel" disabled>تصدير المحدد</button>
           </div>
+        </div>
+        <div class="kpi">
+          <div class="k"><span>إجمالي</span><b id="kpiTotal">—</b></div>
+          <div class="k gold"><span>محصّل</span><b id="kpiPaid">—</b></div>
+          <div class="k red"><span>باقي</span><b id="kpiRest">—</b></div>
+          <div class="k teal"><span>شهادات</span><b id="kpiCerts">—</b></div>
         </div>
         <div class="dt-toolbar">
           <div class="dt-search">
             <input id="dtq" placeholder="بحث بالاسم أو المحمول أو الرقم القومي…" autocomplete="off" value="${esc(st.q || '')}">
             <span class="ic">⌕</span>
           </div>
+          <select id="dtstatus" data-act="cs-status"><option value="">كل الحالات</option><option value="مسدد">مسدد</option><option value="باقي">باقي</option><option value="مفيش بيانات دفع">مفيش بيانات دفع</option></select>
           <span class="dt-count" id="dtcount">…</span>
           <div class="sp"></div>
           <span class="dt-hint">اضغط على عنوان العمود للترتيب · فلتر تحت كل عمود</span>
@@ -707,6 +724,11 @@
       const b = document.getElementById('dtexpsel'); if (b) b.disabled = !st.sel.size;
       return;
     }
+    if (act === 'cs-status') {
+      if (el.tagName === 'SELECT') { st.f.status = el.value || ''; MF.paint(); }
+      return;
+    }
+    if (act === 'cs-bell') { A.toast('مفيش إشعارات جديدة'); return; }
     if (act === 'cs-review') {
       st.review = !st.review;
       MF.paint();
@@ -786,6 +808,16 @@
 
   document.addEventListener('input', function (ev) {
     const t = ev.target;
+    if (t.id === 'csq') {
+      clearTimeout(MF._qt);
+      MF._qt = setTimeout(() => {
+        MF.state.q = t.value || '';
+        if (!/^#\/m$/.test(location.hash)) { location.hash = '#/m'; A.render(); }
+        MF.paint();
+        const q = document.getElementById('dtq'); if (q) q.value = t.value || '';
+      }, 200);
+      return;
+    }
     if (t.id === 'dtq') {
       clearTimeout(MF._qt);
       MF._qt = setTimeout(() => {
