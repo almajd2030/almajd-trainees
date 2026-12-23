@@ -896,3 +896,10 @@ body.console-mode{background:var(--bg)}
   .home-blocks .blk{max-height:none;overflow:visible}
   .home-blocks .blk-links{grid-auto-rows:auto}
 }
+
+/* ===== v58: مساحة أعلى عنوان الشاشة على الموبايل ===== */
+@media(max-width:960px){
+  .dt-head-bar{padding:16px 10px 10px}
+  .dt-head-bar h1,.pg-head h1{line-height:1.8;padding-top:4px}
+  .dt-head-bar .acts{margin-top:6px}
+}
