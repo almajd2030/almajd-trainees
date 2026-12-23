@@ -65,11 +65,11 @@
     <div class="topbar">
       <div class="brand">
         <div class="seal">م</div>
-        <div><div class="t">${esc((s.settings && s.settings.center_name) || 'مؤسسة المجد للتدريب')}</div>
-        <div class="s">قاعدة بيانات المتدربين · ${esc(sync)}</div></div>
+        <div><div class="t">المجد للتدريب</div>
+        <div class="s">قاعدة بيانات المتدربين</div></div>
       </div>
       <div class="sp"></div>
-      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff">${esc(A.roleLabel())}</span>
+      <span class="chip rolechip">${esc(A.roleShort ? A.roleShort() : A.roleLabel())}</span>
       <button class="iconbtn" data-act="refresh" title="تحديث">↻</button>
     </div>
     ${s.offline ? '<div class="offline">مفيش إنترنت — بتشوف آخر نسخة محفوظة</div>' : ''}

@@ -87,6 +87,7 @@
   App.courseById = id => App.state.courses.find(c => c.id === id) || null;
   App.isAdmin = () => App.state.role === 'owner' || App.state.role === 'admin';
   App.roleLabel = () => ({ owner: 'مدير عام', admin: 'مدير', staff: 'موظف' }[App.state.role] || '');
+  App.roleShort = () => ({ owner: 'مدير', admin: 'مدير', staff: 'موظف' }[App.state.role] || '');
   App.enrollmentsOf = tid => App.state.enrollments.filter(e => e.trainee_id === tid);
   App.paymentsOf = tid => App.state.payments.filter(p => p.trainee_id === tid);
   App.certsOf = tid => {
