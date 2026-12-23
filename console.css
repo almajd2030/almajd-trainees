@@ -551,7 +551,7 @@ body.console-mode{background:var(--bg)}
 .dt-st{font-size:9.5px;padding:1px 5px;border-radius:3px;font-weight:700;letter-spacing:0}
 .dt-foot{height:34px;padding:0 14px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
 .dt-foot b{color:var(--ink)}
-.dt-inner{min-width:1000px}
+.dt-inner{min-width:940px}
 .only-mob{display:none}
 @media(max-width:960px){
   .cs-side{position:fixed;inset-block:0;inset-inline-end:0;z-index:60;transform:translateX(110%);transition:transform .18s ease;width:230px;flex:0 0 230px;height:100dvh}

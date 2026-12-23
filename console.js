@@ -10,17 +10,17 @@
   /* ---------------- الأعمدة ---------------- */
   const COLS = [
     { k: 'chk', t: '', w: '34px', cls: 'chk', stick: 0 },
-    { k: 'source_row', t: '#', w: '52px', cls: 'idx', sort: 1, type: 'num', stick: 34 },
+    { k: 'source_row', t: '#', w: '44px', cls: 'idx', sort: 1, type: 'num', stick: 34 },
     { k: 'full_name', t: 'الاسم', w: 'minmax(215px,1.2fr)', cls: 'name', sort: 1, filter: 'text', stick: 86 },
-    { k: 'stt', t: 'الحالة', w: '52px', cls: 'stt', sort: 1 },
-    { k: 'batch', t: 'الدفعة', w: '86px', sort: 1, filter: 'select' },
-    { k: 'governorate_clean', t: 'المحافظة', w: '96px', sort: 1, filter: 'select' },
-    { k: 'city', t: 'المركز', w: '102px', sort: 1, filter: 'text' },
-    { k: 'phone', t: 'المحمول', w: '110px', sort: 1, filter: 'text', ltr: 1 },
-    { k: 'qualification', t: 'المؤهل', w: '94px', sort: 1, filter: 'select' },
-    { k: 'total_paid', t: 'المدفوع', w: '92px', sort: 1, type: 'num', cls: 'money' },
-    { k: 'remaining_amount', t: 'الباقي', w: '86px', sort: 1, type: 'num', cls: 'money' },
-    { k: 'certs', t: 'الشهادات', w: '74px', sort: 1, type: 'num' }
+    { k: 'stt', t: 'الحالة', w: '46px', cls: 'stt', sort: 1 },
+    { k: 'batch', t: 'الدفعة', w: '78px', sort: 1, filter: 'select' },
+    { k: 'governorate_clean', t: 'المحافظة', w: '86px', sort: 1, filter: 'select' },
+    { k: 'city', t: 'المركز', w: '92px', sort: 1, filter: 'text' },
+    { k: 'phone', t: 'المحمول', w: '102px', sort: 1, filter: 'text', ltr: 1 },
+    { k: 'qualification', t: 'المؤهل', w: '84px', sort: 1, filter: 'select' },
+    { k: 'total_paid', t: 'المدفوع', w: '82px', sort: 1, type: 'num', cls: 'money' },
+    { k: 'remaining_amount', t: 'الباقي', w: '76px', sort: 1, type: 'num', cls: 'money' },
+    { k: 'certs', t: 'الشهادات', w: '62px', sort: 1, type: 'num' }
   ];
   const GRID = COLS.map(c => c.w).join(' ');
 
