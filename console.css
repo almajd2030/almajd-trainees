@@ -616,3 +616,13 @@ body.console-mode{background:var(--bg)}
 .dt-scroll::-webkit-scrollbar-thumb:hover{background:#b6c1bb}
 .dt-scroll::-webkit-scrollbar-button,.kpi::-webkit-scrollbar-button{display:none;width:0;height:0}
 .dt-count{flex:0 0 auto;white-space:nowrap}
+/* صفحة المتدرب: البلوكات تملأ الشاشة على اللابتوب */
+@media(min-width:961px){
+  .pf{display:flex;flex-direction:column;min-height:calc(100dvh - 46px)}
+  .pf-card{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .pf-body{flex:0 0 auto}
+  .pf-blocks{flex:1 1 auto;align-items:stretch;min-height:150px}
+  .blk{display:flex;flex-direction:column;min-height:0}
+  .bl-empty{flex:1 1 auto;display:grid;place-items:center}
+  .bl-note{flex:1 1 auto}
+}
