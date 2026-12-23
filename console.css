@@ -876,3 +876,9 @@ body.console-mode{background:var(--bg)}
   .cs-crumb{overflow:visible;min-width:0}
   .cs-crumb b,.cs-crumb a{line-height:1.25;display:inline-block}
 }
+
+/* ===== v55: اختصارات عمود واحد يملأ البلوك + كثافة أعلى في بلوكات الرئيسية ===== */
+.home-blocks .blk-links{grid-template-columns:1fr;grid-auto-rows:1fr;gap:6px}
+.home-blocks .blk-links .lnk{min-height:34px;font-size:12px;justify-content:flex-start;padding:0 12px}
+.home-blocks .blk-links .lnk .ic{margin-inline-end:2px}
+.home-blocks .bl-row{min-height:26px}

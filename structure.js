@@ -22,11 +22,11 @@
       const rest = rows.reduce((a, r) => a + Number(r.remaining_amount || 0), 0);
       const rev = rows.filter(r => r.needs_review).length;
       const certs = rows.reduce((a, r) => a + [1, 2, 3, 4].filter(i => r['cert_' + i + '_no']).length, 0);
-      const flagged = rows.filter(r => r.needs_review).slice(0, 8);
-      const late = rows.slice().sort((a, b) => Number(b.remaining_amount || 0) - Number(a.remaining_amount || 0)).slice(0, 8);
+      const flagged = rows.filter(r => r.needs_review).slice(0, 12);
+      const late = rows.slice().sort((a, b) => Number(b.remaining_amount || 0) - Number(a.remaining_amount || 0)).slice(0, 12);
       const byBatch = {};
       rows.forEach(r => { const b = r.batch || 'غير محدد'; byBatch[b] = (byBatch[b] || 0) + 1; });
-      const batches = Object.entries(byBatch).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      const batches = Object.entries(byBatch).sort((a, b) => b[1] - a[1]);
       const row = (a, b, cls) => `<div class="bl-row"><span>${esc(a)}</span><b class="${cls || ''}">${esc(b)}</b></div>`;
       const empty = '<div class="bl-empty">مفيش بيانات</div>';
       body = `
