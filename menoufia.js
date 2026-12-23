@@ -381,21 +381,6 @@
         if (b2) b2.innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
       });
     }
-    // تقرير المنوفية
-    if (/^#\/reports$/.test(hash)) {
-      (async () => {
-        try {
-          const [b, g] = await Promise.all([
-            A.sb.from('tr_by_batch_v').select('*').order('n', { ascending: false }),
-            A.sb.from('tr_by_gov_v').select('*').order('n', { ascending: false })
-          ]);
-          if (b.error) throw new Error(b.error.message);
-          A.state.govList = (g.data || []).map(x => x.k).filter(k => k !== 'غير محدد');
-          A.state.batchList = (b.data || []).map(x => x.k).filter(k => k !== 'غير محدد');
-          document.getElementById('root').innerHTML = V.reportsRender({ by_batch: b.data || [], by_gov: g.data || [] });
-        } catch (e) { A.toast(e.message, true); }
-      })();
-    }
     // ملف متدرب مش محمّل
     const tm = hash.match(/^#\/t\/(.+)$/);
     if (tm && !(A.state.byId || {})[tm[1]]) {

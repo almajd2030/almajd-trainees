@@ -38,12 +38,17 @@
         <h2>الجامعات</h2>
       </div>
       <div class="grid g2">
-        ${list.map(u => `
-          <button class="unibtn" data-act="go" data-href="#/u/${u.id}">
-            <div class="uni-seal">${esc(u.name.replace('جامعة ', '').charAt(0))}</div>
+        ${list.map(u => {
+          const isMen = u.slug === 'menoufia';
+          const href = isMen ? '#/m' : '#/u/' + u.id;
+          const logo = isMen ? 'img/logo-menoufia-256.png' : 'img/logo-tanta-256.png';
+          return `
+          <button class="unibtn" data-act="go" data-href="${href}">
+            <img class="uni-logo" src="${logo}" alt="${esc(u.name)}">
             <div class="uni-name">${esc(u.name)}</div>
-            <div class="uni-sub">${facs(u.id).length} كلية/قسم</div>
-          </button>`).join('') || '<div class="empty">مفيش جامعات</div>'}
+            <div class="uni-sub">${isMen ? '٧٤٩٢ متدرب · جدول كامل' : facs(u.id).length + ' كلية/قسم'}</div>
+          </button>`;
+        }).join('') || '<div class="empty">مفيش جامعات</div>'}
       </div>
       ${A.isAdmin() ? '<div class="center" style="margin-top:14px"><button class="btn soft sm" data-act="go" data-href="#/structure">تعديل الهيكل</button></div>' : ''}
     `, false);
@@ -53,6 +58,7 @@
   V.university = function (m) {
     const u = byId(unis(), m[1]);
     if (!u) return V.shell('#/', '<div class="empty">الجامعة مش موجودة</div>', false);
+    if (u.slug === 'menoufia') { setTimeout(() => { location.hash = '#/m'; }, 0); return ''; }
     const fs = facs(u.id);
     if (!fs.length) {
       return scopeTrainees({ kind: 'university', id: u.id }, u.name, '#/u', 'مفيش كليات مسجلة — دي متدربين الجامعة');
