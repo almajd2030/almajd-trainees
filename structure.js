@@ -47,12 +47,12 @@
             ${batches.length ? batches.map(([b, n]) => row(b, money(n))).join('') : empty}</div>
           <div class="blk"><div class="blk-h">اختصارات</div>
             <div class="blk-links">
-              <a class="dt-btn" data-act="go" data-href="#/m">كل المتدربين</a>
-              <a class="dt-btn" data-act="go" data-href="#/u">الجامعات</a>
-              <a class="dt-btn" data-act="go" data-href="#/reports">التقارير</a>
-              <a class="dt-btn" data-act="go" data-href="#/import">استيراد</a>
-              <a class="dt-btn" data-act="go" data-href="#/audit">سجل الحركة</a>
-              <a class="dt-btn" data-act="go" data-href="#/settings">الإعدادات</a>
+              <a class="dt-btn lnk" data-act="go" data-href="#/m"><span class="ic">☰</span><span>كل المتدربين</span></a>
+              <a class="dt-btn lnk" data-act="go" data-href="#/u"><span class="ic">🏛</span><span>الجامعات</span></a>
+              <a class="dt-btn lnk" data-act="go" data-href="#/reports"><span class="ic">📊</span><span>التقارير</span></a>
+              <a class="dt-btn lnk" data-act="go" data-href="#/import"><span class="ic">⤓</span><span>استيراد</span></a>
+              <a class="dt-btn lnk" data-act="go" data-href="#/audit"><span class="ic">🕘</span><span>سجل الحركة</span></a>
+              <a class="dt-btn lnk" data-act="go" data-href="#/settings"><span class="ic">⚙</span><span>الإعدادات</span></a>
             </div></div>
         </div>`;
     }

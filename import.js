@@ -304,8 +304,41 @@
               <td>${esc(p.uploader_email || '—')}</td>
               <td dir="ltr">${esc((p.uploaded_at || '').slice(0, 16).replace('T', ' ') || '—')}</td>
             </tr>`).join('')}</tbody></table>`
-        : '<div class="imp-past-hint">مفيش عمليات استيراد قبل كده.</div>';
+        : `<table class="ct"><thead><tr><th>الملف</th><th>الصفوف</th><th>جديد</th><th>مكرر</th><th>تحديث</th><th>أخطاء</th><th>مين رفع</th><th>امتى</th></tr></thead>
+            <tbody><tr><td colspan="8" class="imp-past-hint">مفيش عمليات استيراد قبل كده.</td></tr></tbody></table>`;
     }
+    const rowsAll = (window.Mf && window.Mf.state && window.Mf.state.rows) || [];
+    const total = rowsAll.length;
+    const reviewN = rowsAll.filter(r => r.needs_review).length;
+    const lastRow = rowsAll.reduce((a, r) => Math.max(a, Number(r.source_row || 0)), 0);
+    const lastImp = (S.past && S.past[0]) || null;
+    const lastWhen = lastImp ? String(lastImp.uploaded_at || '').slice(0, 16).replace('T', ' ') : '—';
+    const blocks = `<div class="pf-blocks imp-blocks">
+      <div class="blk"><div class="blk-h">آخر استيراد</div>
+        <div class="bl-row"><span>التاريخ</span><b dir="ltr">${esc(lastWhen)}</b></div>
+        <div class="bl-row"><span>صفوف جديدة</span><b>${esc(String(lastImp && lastImp.rows_new != null ? lastImp.rows_new : '—'))}</b></div>
+        <div class="bl-row"><span>مكررة / تحديث</span><b>${esc(String(lastImp && lastImp.rows_dup != null ? lastImp.rows_dup : '—'))} / ${esc(String(lastImp && lastImp.rows_upd != null ? lastImp.rows_upd : '—'))}</b></div>
+        <div class="bl-row"><span>أخطاء</span><b>${esc(String(lastImp && lastImp.rows_err != null ? lastImp.rows_err : '—'))}</b></div>
+        <div class="bl-row"><span>مين رفع</span><b>${esc((lastImp && lastImp.uploader_email) || '—')}</b></div></div>
+      <div class="blk"><div class="blk-h">حالة القاعدة دلوقتي</div>
+        <div class="bl-row"><span>إجمالي المتدربين</span><b>${esc(total.toLocaleString('en-US'))}</b></div>
+        <div class="bl-row"><span>محتاج مراجعة</span><b class="red">${esc(reviewN.toLocaleString('en-US'))}</b></div>
+        <div class="bl-row"><span>آخر رقم صف</span><b>#${esc(String(lastRow))}</b></div>
+        <div class="bl-row"><span>جامعات</span><b>${esc(String(((A.state.universities) || []).length || 2))}</b></div>
+        <div class="bl-f"><a href="#/m">افتح القايمة ›</a></div></div>
+      <div class="blk"><div class="blk-h">القواعد المطبّقة</div>
+        <div class="bl-row"><span>المحافظات</span><b>٢٧ محافظة + «غير محدد»</b></div>
+        <div class="bl-row"><span>الأسماء</span><b>ت→ة في آخر الكلمة (ما عدا «الله» و«طه»)</b></div>
+        <div class="bl-row"><span>البادئات</span><b>عبدال→عبد ال · ابو→أبو</b></div>
+        <div class="bl-row"><span>الأرقام</span><b>عربية→إنجليزي · ١١ رقم للموبايل</b></div>
+        <div class="bl-row"><span>الخانة الفاضية</span><b>تتحفظ فاضية وتتعرض «—»</b></div></div>
+      <div class="blk"><div class="blk-h">قبل ما ترفع</div>
+        <div class="bl-row"><span>الصيغة</span><b>Excel أو CSV</b></div>
+        <div class="bl-row"><span>الشيت</span><b>أول شيت في الملف</b></div>
+        <div class="bl-row"><span>الأعمدة</span><b>النظام بيقراها لوحده وتقدر تعدّلها</b></div>
+        <div class="bl-row"><span>قبل الحفظ</span><b>معاينة: كام جديد وكام مكرر</b></div>
+        <div class="bl-row"><span>المكرر</span><b>بيتخطى افتراضيًا</b></div></div>
+    </div>`;
     return `<div class="imp-wrap">
       <div class="imp-card">
         <div class="imp-h">ارفع الكشف الجديد</div>
@@ -323,6 +356,7 @@
         <div class="ct-wrap">${pastHtml}</div>
         ${S.pastErr ? `<div class="imp-warn">${esc(S.pastErr)}</div>` : ''}
       </div>
+      ${blocks}
     </div>`;
   }
 

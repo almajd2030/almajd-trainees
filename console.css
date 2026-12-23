@@ -855,3 +855,24 @@ body.console-mode{background:var(--bg)}
 /* ===== v53: زرار الدخول بلغة النيون ===== */
 .login .card .btn,.login .card .btn.block{background:linear-gradient(180deg,#1b4a86,#123055);border:1px solid var(--cy-300);color:#fff;box-shadow:0 0 16px rgba(56,232,255,.35),inset 0 0 16px rgba(56,232,255,.16)}
 .login .card .btn:hover{background:linear-gradient(180deg,#22589b,#143a63);box-shadow:0 0 22px rgba(56,232,255,.5)}
+
+/* ===== v54: الرئيسية تملأ الشاشة + اختصارات شبكة + عنوان الموبايل + بلوكات الاستيراد ===== */
+.cs-main .pg-wrap{min-height:calc(100vh - 176px)}
+.home-blocks{min-height:calc(100vh - 250px)}
+.blk-links{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;padding:10px;flex:1 1 auto;align-content:stretch}
+.blk-links .dt-btn,.blk-links .lnk{width:100%;height:auto;min-height:42px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;border-radius:8px;padding:0 8px}
+.blk-links .lnk .ic{font-size:14px;line-height:1;opacity:.9}
+.imp-blocks{margin-top:12px}
+.imp-blocks .blk{min-height:0}
+.imp-blocks .bl-row b{font-size:11.5px;text-align:end}
+.imp-past-hint{text-align:center;color:#6b7a75;font-size:12px;padding:10px}
+@media(max-width:760px){
+  .home-blocks{min-height:0}
+  .cs-main .pg-wrap{min-height:0}
+  .blk-links{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .blk-links .dt-btn,.blk-links .lnk{min-height:38px}
+}
+@media(max-width:960px){
+  .cs-crumb{overflow:visible;min-width:0}
+  .cs-crumb b,.cs-crumb a{line-height:1.25;display:inline-block}
+}
