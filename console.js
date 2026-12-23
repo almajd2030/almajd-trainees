@@ -11,7 +11,7 @@
   const COLS = [
     { k: 'chk', t: '', w: '34px', cls: 'chk', stick: 0 },
     { k: 'source_row', t: '#', w: '52px', cls: 'idx', sort: 1, type: 'num', stick: 34 },
-    { k: 'full_name', t: 'الاسم', w: 'minmax(190px,1fr)', cls: 'name', sort: 1, filter: 'text', stick: 86 },
+    { k: 'full_name', t: 'الاسم', w: 'minmax(215px,1.2fr)', cls: 'name', sort: 1, filter: 'text', stick: 86 },
     { k: 'batch', t: 'الدفعة', w: '86px', sort: 1, filter: 'select' },
     { k: 'governorate_clean', t: 'المحافظة', w: '96px', sort: 1, filter: 'select' },
     { k: 'city', t: 'المركز', w: '102px', sort: 1, filter: 'text' },
