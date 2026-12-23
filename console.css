@@ -843,3 +843,11 @@ body.console-mode{background:var(--bg)}
   .cs-crumb{display:flex;align-items:center;gap:4px;font-size:11px;max-width:44vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#a9c4dd}
   .cs-crumb b,.cs-crumb a{color:#eaf9ff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ===== v51: عنوان الشاشة كامل على الموبايل (البحث العام بيتشال من الشريط) ===== */
+@media(max-width:600px){
+  .cs-top .cs-search{display:none}
+  .cs-crumb{max-width:none;flex:1 1 auto;font-size:12px;justify-content:flex-end}
+  .cs-crumb b,.cs-crumb a{font-size:12px}
+  .cs-top{gap:6px}
+}
