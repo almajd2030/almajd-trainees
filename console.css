@@ -569,3 +569,10 @@ body.console-mode{background:var(--bg)}
   .dt-filters.open{display:grid}
   .dt-inner{min-width:860px}
 }
+@media(max-width:960px){
+  .dt-row .c.stick,.dt-head .c.stick,.dt-filters .c.stick{position:static;box-shadow:none;right:auto!important}
+  .dt-inner{min-width:620px}
+  .dt-row .c.name{max-width:170px}
+  .kpi .k b{font-size:11.5px}
+  .pg-head h1{font-size:13px}
+}
