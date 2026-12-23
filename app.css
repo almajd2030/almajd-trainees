@@ -295,3 +295,11 @@ table.t th{color:var(--muted);font-weight:700;font-size:12px}
 .structrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .structrow.sub{padding-right:18px;font-size:13px;color:var(--ink-2)}
 .card,.item{transition:background .15s ease}
+
+/* إصلاح: عنوان الهيدر ما يتداخلش مع شارة الدور على الموبايل */
+@media(max-width:520px){
+  .topbar .brand{max-width:58%}
+  .topbar .t{font-size:14px}
+  .topbar .s{font-size:10px}
+  .topbar .chip{font-size:10px;padding:2px 7px}
+}
