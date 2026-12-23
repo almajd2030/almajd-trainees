@@ -403,7 +403,7 @@
       return `<div class="pf-grid">
         ${fld('الاسم الرباعي', t.full_name)}
         ${t.full_name_raw && t.full_name_raw !== t.full_name ? fld('الاسم في الملف الأصلي', t.full_name_raw) : ''}
-        ${fld('رقم المتدرب', t.source_row != null ? '#' + t.source_row : '')}
+        ${fld('رقم المتدرب', t.source_row != null ? '<span dir="ltr">#' + t.source_row + '</span>' : '', { raw: 1 })}
         ${fld('الدفعة', t.batch)}
         ${fld('تاريخ الميلاد', t.birth_date ? A.fmtDate(t.birth_date) : '')}
         ${fld('المؤهل', t.qualification)}
@@ -469,7 +469,7 @@
             <div style="min-width:0">
               <h1>${esc(t.full_name || '—')}</h1>
               <div class="pf-meta">
-                <span>رقم المتدرب: <b>${t.source_row != null ? '#' + t.source_row : '—'}</b></span>
+                <span>رقم المتدرب: <b><span dir="ltr">${t.source_row != null ? '#' + t.source_row : '—'}</span></b></span>
                 <span class="dot"></span><span>الدفعة: <b>${esc(t.batch || '—')}</b></span>
                 <span class="dot"></span><span>${esc(uniName(t) || 'جامعة المنوفية')}</span>
               </div>
