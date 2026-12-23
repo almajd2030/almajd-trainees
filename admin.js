@@ -322,10 +322,10 @@
   };
 
   /* ================= ربط الشاشات ================= */
-  A.route(/^#\/reports$/, V.reports);
-  A.route(/^#\/audit$/, V.audit);
-  A.route(/^#\/staff$/, V.staff);
-  A.route(/^#\/import$/, V.importScreen);
+  A.route(/^#\/reports$/, () => V.reports());
+  A.route(/^#\/audit$/, () => V.audit());
+  A.route(/^#\/staff$/, () => V.staff());
+  A.route(/^#\/import$/, () => V.importScreen());
 
   const prevAfter = V.afterRender;
   V.afterRender = function (m) {

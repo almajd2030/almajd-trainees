@@ -280,10 +280,10 @@
     }
   };
 
-  A.route(/^#\/$/, V.home);
-  A.route(/^#\/u$/, V.universities);
-  A.route(/^#\/u\/(.+)$/, V.university);
-  A.route(/^#\/f\/(.+)$/, V.faculty);
-  A.route(/^#\/coh\/(.+)$/, V.cohort);
-  A.route(/^#\/structure$/, V.structure);
+  A.route(/^#\/$/, () => V.home());
+  A.route(/^#\/u$/, () => V.universities());
+  A.route(/^#\/u\/(.+)$/, (m) => V.university(m));
+  A.route(/^#\/f\/(.+)$/, (m) => V.faculty(m));
+  A.route(/^#\/coh\/(.+)$/, (m) => V.cohort(m));
+  A.route(/^#\/structure$/, () => V.structure());
 })();
