@@ -640,3 +640,7 @@ body.console-mode{background:var(--bg)}
 .dt-scroll::-webkit-scrollbar-thumb,.kpi::-webkit-scrollbar-thumb{background:#d7ddd9;border:2px solid transparent;background-clip:content-box;border-radius:8px}
 .dt-scroll::-webkit-scrollbar-thumb:hover{background:#bcc6c0;background-clip:content-box}
 .dt-scroll{scrollbar-color:#d7ddd9 transparent}
+.kpi{scrollbar-width:none;-ms-overflow-style:none}
+.kpi::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.dt-scroll::-webkit-scrollbar-button,.kpi::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important;background:transparent!important}
+.dt-scroll::-webkit-scrollbar-corner{background:transparent}
