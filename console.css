@@ -798,3 +798,12 @@ body.console-mode{background:var(--bg)}
 @media(max-width:960px){
   .cs-side.open{box-shadow:-8px 0 30px rgba(56,232,255,.25)}
 }
+/* الرئيسية: البلوكات تملأ الشاشة + شريط الأرقام يلتف على الموبايل */
+.pg-wrap{display:flex;flex-direction:column}
+.home-blocks{flex:1 1 auto;align-items:stretch}
+@media(max-width:760px){
+  .pg-wrap .kpi{flex-wrap:wrap;height:auto;overflow:visible;padding:0}
+  .pg-wrap .kpi .k{height:32px;padding:0 10px;flex:1 1 auto}
+  .pg-wrap .kpi .k:nth-child(4){display:flex}
+  .home-blocks{grid-template-columns:1fr}
+}
