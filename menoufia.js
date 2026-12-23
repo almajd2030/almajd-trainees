@@ -206,16 +206,18 @@
         ${certs.length ? certs.map(c => `<div class="item" style="cursor:default">
           <div class="avatar gold">🎓</div>
           <div class="main"><div class="name">${esc(c.name)}</div>
-            <div class="sub">${c.no ? 'رقم الشهادة ' + esc(c.no) : 'بدون رقم'}${c.from ? ' · من ' + A.fmtDate(c.from) : ''}${c.to ? ' إلى ' + A.fmtDate(c.to) : ''}${c.rcpt ? ' · إيصال ' + esc(c.rcpt) : ''}</div></div>
+            <div class="sub wrap">${c.no ? 'رقم الشهادة ' + esc(c.no) : 'بدون رقم'}${c.from ? ' · من ' + A.fmtDate(c.from) : ''}${c.to ? ' إلى ' + A.fmtDate(c.to) : ''}${c.rcpt ? ' · إيصال ' + esc(c.rcpt) : ''}</div></div>
         </div>`).join('') : '<div class="empty">مفيش شهادات مسجلة</div>'}
       </div>
-      <div class="card pad" style="margin-top:10px small">
+      <div class="card pad" style="margin-top:10px">
         <div class="kv"><div class="k">حالة الشهادات</div><div>${esc(t.certificates_flag || '—')}</div>
         <div class="k">تاريخها</div><div>${t.certificates_date ? A.fmtDate(t.certificates_date) : '—'}</div>
         <div class="k">استلام</div><div>${esc(t.certs_received || '—')}${t.certs_received_date ? ' · ' + A.fmtDate(t.certs_received_date) : ''}</div></div>
       </div>`;
     } else {
-      body = `<div class="card pad"><div class="small" style="white-space:pre-wrap">${esc(t.notes || 'مفيش ملاحظات')}</div></div>`;
+      body = t.notes
+        ? `<div class="card pad"><div class="small" style="white-space:pre-wrap;line-height:1.7">${esc(t.notes)}</div></div>`
+        : `<div class="card"><div class="empty"><div class="big">📝</div>مفيش ملاحظات مسجّلة على المتدرب ده</div></div>`;
     }
 
     return V.shell('#/', `
@@ -257,6 +259,11 @@
         ${V.statCard('المحصّل', A.money(tot.paid), 'gold')}
         ${V.statCard('الباقي', A.money(tot.rest), 'red')}
       </div>
+      <div class="row wrap" style="margin-top:10px">
+        <button class="btn soft sm" data-act="rep-export-summary">تصدير التقرير CSV</button>
+        <button class="btn soft sm" data-act="mf-export-trainees">تصدير المتدربين CSV</button>
+        <button class="btn soft sm" data-act="mf-export-payments">تصدير المدفوعات CSV</button>
+      </div>
       <div class="sect"><h2>حسب الدفعة</h2><div class="line"></div></div>
       <div class="card pad scrollx">
         <table class="t"><thead><tr><th>الدفعة</th><th>متدربين</th><th>المحصّل</th><th>الباقي</th></tr></thead>
@@ -267,9 +274,7 @@
         <table class="t"><thead><tr><th>المحافظة</th><th>متدربين</th><th>المحصّل</th><th>الباقي</th></tr></thead>
         <tbody>${govs.map(g => `<tr><td>${esc(g.k)}</td><td>${g.n}</td><td>${A.money(g.paid)}</td><td>${A.money(g.remaining)}</td></tr>`).join('')}</tbody></table>
       </div>
-      <div class="center" style="margin-top:12px">
-        <button class="btn soft sm" data-act="m-export">تصدير القايمة CSV</button>
-      </div>`, false);
+`, false);
   };
 
   /* ---------- أحداث ---------- */
@@ -285,6 +290,53 @@
       s.page.rows = s.page.rows.concat(more.rows);
       const box = document.getElementById('mlist');
       if (box) box.innerHTML = listHtml();
+      return;
+    }
+    if (act === 'mf-export-trainees') {
+      A.toast('بنجهز الملف…');
+      const uni = (s.universities || []).find(u => u.slug === 'menoufia');
+      const all = []; let off = 0, total = 1;
+      while (off < total) {
+        const r = await A.searchTrainees({ university: uni ? uni.id : undefined, offset: off, limit: 1000 });
+        total = r.count; all.push.apply(all, r.rows); off += 1000;
+        if (!r.rows.length) break;
+      }
+      A.exportCSV(all.map(t => ({
+        'الدفعة': t.batch || '', 'الاسم': t.full_name || '', 'المحافظة': t.governorate_clean || '',
+        'المدينة': t.city || '', 'المحمول': t.phone || '', 'المؤهل': t.qualification || '',
+        'المدفوع': t.total_paid || 0, 'الباقي': t.remaining_amount || 0
+      })), 'متدربين-المنوفية.csv');
+      return;
+    }
+    if (act === 'mf-export-payments') {
+      A.toast('بنجهز الملف…');
+      const uni = (s.universities || []).find(u => u.slug === 'menoufia');
+      const all = []; let off = 0, total = 1;
+      while (off < total) {
+        const r = await A.searchTrainees({ university: uni ? uni.id : undefined, offset: off, limit: 1000 });
+        total = r.count; all.push.apply(all, r.rows); off += 1000;
+        if (!r.rows.length) break;
+      }
+      const rows = all.map(t => {
+        const o = { 'الدفعة': t.batch || '', 'الاسم': t.full_name || '', 'المحافظة': t.governorate_clean || '' };
+        o['مقدم'] = A.num(t.deposit_amount);
+        for (let i = 1; i <= 8; i++) o['قسط ' + i] = A.num(t['inst_' + i]);
+        o['الإجمالي المدفوع'] = A.num(t.total_paid);
+        o['الباقي'] = A.num(t.remaining_amount);
+        return o;
+      });
+      A.exportCSV(rows, 'مدفوعات-المنوفية.csv');
+      return;
+    }
+    if (act === 'rep-export-summary') {
+      const rep = s.rep || {};
+      const batches = rep.by_batch || [], govs = rep.by_gov || [];
+      const rows = [];
+      const tb = batches.reduce((x, b) => ({ n: x.n + b.n, paid: x.paid + Number(b.paid), rest: x.rest + Number(b.remaining) }), { n: 0, paid: 0, rest: 0 });
+      rows.push({ 'النوع': 'الإجمالي', 'البند': 'كل المتدربين', 'متدربين': tb.n, 'المحصّل': tb.paid, 'الباقي': tb.rest });
+      batches.forEach(b => rows.push({ 'النوع': 'حسب الدفعة', 'البند': b.k, 'متدربين': b.n, 'المحصّل': Number(b.paid), 'الباقي': Number(b.remaining) }));
+      govs.forEach(g => rows.push({ 'النوع': 'حسب المحافظة', 'البند': g.k, 'متدربين': g.n, 'المحصّل': Number(g.paid), 'الباقي': Number(g.remaining) }));
+      A.exportCSV(rows, 'تقرير-المنوفية.csv');
       return;
     }
     if (act === 'm-export') {
