@@ -581,3 +581,6 @@ body.console-mode{background:var(--bg)}
   .pf-card{flex:1 1 auto;display:flex;flex-direction:column}
   .pf-body{flex:1 1 auto}
 }
+@media(min-width:961px){
+  .pf{min-height:calc(100dvh - 84px)}
+}
