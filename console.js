@@ -12,6 +12,7 @@
     { k: 'chk', t: '', w: '34px', cls: 'chk', stick: 0 },
     { k: 'source_row', t: '#', w: '52px', cls: 'idx', sort: 1, type: 'num', stick: 34 },
     { k: 'full_name', t: 'الاسم', w: 'minmax(215px,1.2fr)', cls: 'name', sort: 1, filter: 'text', stick: 86 },
+    { k: 'stt', t: 'الحالة', w: '52px', cls: 'stt', sort: 1 },
     { k: 'batch', t: 'الدفعة', w: '86px', sort: 1, filter: 'select' },
     { k: 'governorate_clean', t: 'المحافظة', w: '96px', sort: 1, filter: 'select' },
     { k: 'city', t: 'المركز', w: '102px', sort: 1, filter: 'text' },
@@ -116,7 +117,8 @@
       view.push(i);
     }
     const k = st.sort.k, dir = st.sort.dir;
-    if (k && k !== 'chk') {
+    if (k === 'stt') { view.sort((ia, ib) => dir * ((rows[ia]._status.rank || 0) - (rows[ib]._status.rank || 0))); }
+    else if (k && k !== 'chk') {
       view.sort((ia, ib) => {
         const a = rows[ia], b = rows[ib];
         let va, vb;
@@ -179,7 +181,8 @@
     return `<div class="dt-row${i % 2 ? ' alt' : ''}${MF.state.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}">
       <div class="c chk" style="right:0"><input type="checkbox" data-act="cs-sel" data-id="${r.id}"${MF.state.sel.has(r.id) ? ' checked' : ''}></div>
       <div class="c idx" style="right:34px">${r.source_row == null ? '' : r.source_row}</div>
-      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}">${r.needs_review ? `<span class="dt-rev" title="${esc(r.review_note || 'محتاج مراجعة')}">!</span>` : ''}<span class="nm">${esc(r.full_name || '—')}</span><span class="dt-st ${st.c}" title="${esc(st.t)}">${esc(st.t === 'مفيش بيانات دفع' ? 'مفيش دفع' : st.t)}</span></div>
+      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}"><span class="nm">${esc(r.full_name || '—')}</span></div>
+      <div class="c stt">${r.needs_review ? `<span class="dt-st rev" title="${esc(r.review_note || 'محتاج مراجعة')}">مراجعة</span>` : `<span class="dt-st ${st.c}" title="${esc(st.t)}">${esc(st.t === 'مفيش بيانات دفع' ? 'مفيش دفع' : st.t)}</span>`}</div>
       <div class="c">${esc(r.batch || '—')}</div>
       <div class="c">${esc(r.governorate_clean || '—')}</div>
       <div class="c">${esc(r.city || '—')}</div>
@@ -248,7 +251,7 @@
     const rbtn = document.getElementById('dtreview');
     if (rbtn) rbtn.classList.toggle('on', !!st.review);
     const foot = document.getElementById('dtfoot');
-    if (foot) foot.innerHTML = 'الصفوف المعروضة: <b>' + fmt(st.view.length) + '</b>' +
+    if (foot) foot.innerHTML = 'عرض <b>' + fmt(st.view.length) + '</b> من <b>' + fmt(rowsAll.length) + '</b>' +
       (st.sel.size ? ' · محدد: <b>' + fmt(st.sel.size) + '</b>' : '') +
       ' · اضغط على أي صف تفتح ملف المتدرب';
     const btn = document.getElementById('dtexpsel');
@@ -276,37 +279,55 @@
   };
 
   /* ---------------- الإطار ---------------- */
+  /* أيقونات خط واحدة */
+  const sv = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICO = {
+    uni: sv('<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/>'),
+    list: sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+    rep: sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    imp: sv('<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/>'),
+    set: sv('<circle cx="12" cy="12" r="3"/><path d="M4 12H2M22 12h-2M12 4V2M12 22v-2M6 6L4.5 4.5M19.5 19.5L18 18M18 6l1.5-1.5M4.5 19.5L6 18"/>'),
+    audit: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
+    search: sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+    bell: sv('<path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>'),
+    refresh: sv('<path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/>'),
+    menu: sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+    filter: sv('<path d="M3 5h18l-7 8v6l-4-2v-4z"/>')
+  };
+
   function shell(active, crumb, body) {
     const email = (A.state.user && A.state.user.email) || '';
     const role = (A.roleShort && A.roleShort()) || '';
-    const nav = [
-      ['#/u', 'uni', '🏛', 'الجامعات'],
-      ['#/m', 'list', '▤', 'كل المتدربين'],
-      ['#/reports', 'rep', '📊', 'التقارير'],
-      ['#/import', 'imp', '⤓', 'استيراد'],
-      ['#/settings', 'set', '⚙', 'الإعدادات'],
-      ['#/audit', 'audit', '🕘', 'سجل الحركة']
-    ].map(([h, k, ic, t]) => `<a href="${h}" class="${active === k ? 'on' : ''}"><span class="ic">${ic}</span><span class="lb">${t}</span></a>`).join('');
+    const groups = [
+      ['المركز', [['#/u', 'uni', ICO.uni, 'الجامعات'], ['#/m', 'list', ICO.list, 'كل المتدربين']]],
+      ['التحليلات', [['#/reports', 'rep', ICO.rep, 'التقارير']]],
+      ['البيانات', [['#/import', 'imp', ICO.imp, 'استيراد'], ['#/audit', 'audit', ICO.audit, 'سجل الحركة']]],
+      ['النظام', [['#/settings', 'set', ICO.set, 'الإعدادات']]]
+    ];
+    const nav = groups.map(([g, items]) =>
+      `<div class="grp">${g}</div>` + items.map(([h, k, ic, t]) =>
+        `<a href="${h}" class="${active === k ? 'on' : ''}"><span class="ic">${ic}</span><span class="lb">${t}</span></a>`).join('')).join('');
     return `<div class="cs">
-      <aside class="cs-side">
+      <aside class="cs-side" id="csside">
         <div class="cs-brand"><img src="icons/seal-120.png" alt=""><div class="bt"><div class="t">المجد للتدريب</div><div class="s">قاعدة بيانات المتدربين</div></div></div>
         <nav class="cs-nav">${nav}</nav>
-        <div class="sep"></div>
-        <div class="foot">مؤسسة المجد للتدريب<br>وتنمية المهارات</div>
+        <div class="foot">مؤسسة المجد للتدريب وتنمية المهارات</div>
       </aside>
       <div class="cs-main">
         <div class="cs-top">
+          <button class="cs-iconbtn only-mob" data-act="cs-menu" title="القائمة">${ICO.menu}</button>
           <div class="cs-crumb">${crumb}</div>
           <div class="sp"></div>
-          <div class="cs-search"><input id="csq" placeholder="بحث سريع…" autocomplete="off"><span class="ic">⌕</span></div>
-          <button class="cs-iconbtn cs-bell" data-act="cs-bell" title="إشعارات">🔔<i></i></button>
+          <div class="cs-search"><input id="csq" placeholder="بحث سريع…" autocomplete="off"><span class="ic">${ICO.search}</span></div>
+          <button class="cs-iconbtn cs-bell" data-act="cs-bell" title="إشعارات">${ICO.bell}</button>
           <div class="cs-user"><span class="av">${esc(role.charAt(0) || 'م')}</span><span class="nm">${esc(email)}</span></div>
-          <button class="cs-iconbtn" data-act="cs-refresh" title="تحديث">↻</button>
+          <button class="cs-iconbtn" data-act="cs-refresh" title="تحديث">${ICO.refresh}</button>
         </div>
         ${body}
       </div>
     </div>`;
   }
+
 
   MF.shell = shell;
 
@@ -375,11 +396,10 @@
             <span class="ic">⌕</span>
           </div>
           <select id="dtstatus" data-act="cs-status"><option value="">كل الحالات</option><option value="مسدد">مسدد</option><option value="باقي">باقي</option><option value="مفيش بيانات دفع">مفيش بيانات دفع</option></select>
-          <span class="dt-count" id="dtcount">…</span>
-          <div class="sp"></div>
-          <span class="dt-hint">اضغط على عنوان العمود للترتيب · فلتر تحت كل عمود</span>
           <button class="dt-btn${st.review ? ' on' : ''}" data-act="cs-review" id="dtreview">محتاج مراجعة <b id="dtrevn">—</b></button>
-          <button class="dt-btn" data-act="cs-clearf">مسح الفلاتر</button>
+          <button class="dt-btn only-mob" data-act="cs-filter">فلتر</button>
+          <div class="sp"></div>
+          <span class="dt-count" id="dtcount">…</span>
         </div>
         <div class="dt-scroll" id="dtscroll">
           <div class="dt-inner" style="--dtc:${GRID}">
@@ -729,6 +749,8 @@
       return;
     }
     if (act === 'cs-bell') { A.toast('مفيش إشعارات جديدة'); return; }
+    if (act === 'cs-menu') { const sd = document.getElementById('csside'); if (sd) sd.classList.toggle('open'); return; }
+    if (act === 'cs-filter') { const ff = document.querySelector('.dt-filters'); if (ff) ff.classList.toggle('open'); return; }
     if (act === 'cs-review') {
       st.review = !st.review;
       MF.paint();
