@@ -294,3 +294,12 @@ table.ct .muted{color:#9aa8a2}
   .dt-toolbar{gap:6px}
   .dt-search{flex:1 1 100%}
 }
+
+/* تابات الملف على الموبايل: شبكة ٣×٢ بدل شريط بيتقطع */
+@media(max-width:760px){
+  .pf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0;overflow:visible;border-radius:10px 10px 0 0}
+  .pf-tabs button{font-size:11.5px;padding:9px 4px;border-bottom:1px solid #eef1ee;white-space:nowrap}
+  .pf-tabs button.on{border-bottom:2px solid #0f6b5c;background:#f6faf8}
+  .pf-stats .s{border-top:1px solid #eef1ee}
+  .pf-stats .s:nth-child(1),.pf-stats .s:nth-child(2){border-top:0}
+}
