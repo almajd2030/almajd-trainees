@@ -840,15 +840,15 @@
   }
 
   /* ---------------- routes ---------------- */
-  A.route(/^#\/t\/(.+)$/, V.trainee);
-  A.route(/^#\/c\/(.+)$/, V.course);
-  A.route(/^#\/cert\/(.+)$/, V.cert);
-  A.route(/^#\/trainees$/, V.trainees);
-  A.route(/^#\/courses$/, V.courses);
-  A.route(/^#\/payments$/, V.payments);
-  A.route(/^#\/certs$/, V.certs);
-  A.route(/^#\/settings$/, V.settings);
-  A.route(/^#\/help$/, V.help);
-  A.route(/^#\/more$/, V.more);
-  A.route(/^#\/login$/, V.login);
+  A.route(/^#\/t\/(.+)$/, (m) => V.trainee(m));
+  A.route(/^#\/c\/(.+)$/, (m) => V.course(m));
+  A.route(/^#\/cert\/(.+)$/, (m) => V.cert(m));
+  A.route(/^#\/trainees$/, () => V.trainees());
+  A.route(/^#\/courses$/, () => V.courses());
+  A.route(/^#\/payments$/, () => V.payments());
+  A.route(/^#\/certs$/, () => V.certs());
+  A.route(/^#\/settings$/, () => V.settings());
+  A.route(/^#\/help$/, () => V.help());
+  A.route(/^#\/more$/, () => V.more());
+  A.route(/^#\/login$/, () => V.login());
 })();
