@@ -91,11 +91,9 @@
     return `
     <div class="login">
       <div class="box">
-        <div class="brand">
-          <div class="seal"><img src="icons/seal-120.png" alt=""></div>
-          <h1>قاعدة بيانات المتدربين</h1>
-          <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
-        </div>
+        <img class="seal-img" src="icons/seal-560.png" alt="ختم المجد">
+        <h1>قاعدة بيانات المتدربين</h1>
+        <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
         <form id="loginform" class="card pad" method="post" action="#/login">
           <div class="field"><label>الإيميل</label>
             <input type="email" name="email" autocomplete="username" inputmode="email" required placeholder="name@example.com"></div>
@@ -104,10 +102,10 @@
           <p class="small" id="loginerr" style="color:#b3261e;display:none"></p>
           <button class="btn block" type="submit">دخول</button>
           <div class="center" style="margin-top:10px">
-            <a href="#" class="small" data-act="forgot">نسيت كلمة السر؟</a>
+            <a href="#" class="small link-light" data-act="forgot">نسيت كلمة السر؟</a>
           </div>
         </form>
-        <p class="tiny muted center" style="margin-top:14px">البيانات خاصة — ممنوع مشاركة الرابط أو كلمة السر.</p>
+        <p class="tiny note">البيانات خاصة — ممنوع مشاركة الرابط أو كلمة السر.</p>
       </div>
     </div>`;
   };
