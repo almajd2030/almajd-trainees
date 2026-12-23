@@ -291,6 +291,45 @@
 
   MF.shell = shell;
 
+
+  /* ---------------- صورة المتدرب ---------------- */
+  MF.photoUrl = async function (t) {
+    if (!t || !t.photo_path) return null;
+    MF._ph = MF._ph || {};
+    if (MF._ph[t.photo_path]) return MF._ph[t.photo_path];
+    const r = await A.sb.storage.from('tr-photos').createSignedUrl(t.photo_path, 3600);
+    if (r.error) return null;
+    MF._ph[t.photo_path] = r.data.signedUrl;
+    return r.data.signedUrl;
+  };
+
+  MF.paintPhoto = async function () {
+    const img = document.getElementById('pfavimg');
+    if (!img) return;
+    const t = (A.state.byId || {})[location.hash.split('/').pop()];
+    const url = await MF.photoUrl(t);
+    if (url && document.getElementById('pfavimg')) document.getElementById('pfavimg').src = url;
+  };
+
+  MF.uploadPhoto = async function (t, file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) throw new Error('الملف لازم يكون صورة');
+    if (file.size > 5 * 1024 * 1024) throw new Error('الصورة أكبر من ٥ ميجا');
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    const path = t.id + '/' + Date.now() + '.' + ext;
+    A.toast('بنرفع الصورة…');
+    const up = await A.sb.storage.from('tr-photos').upload(path, file, { upsert: true, contentType: file.type });
+    if (up.error) throw new Error(up.error.message);
+    const old = t.photo_path;
+    const u = await A.sb.from('tr_trainees').update({ photo_path: path }).eq('id', t.id);
+    if (u.error) throw new Error(u.error.message);
+    t.photo_path = path;
+    if (old) { try { await A.sb.storage.from('tr-photos').remove([old]); } catch (e) {} }
+    MF._ph = {};
+    A.toast('اتحفظت صورة المتدرب');
+    A.render();
+  };
+
   /* ---------------- شاشة الجدول ---------------- */
   V.mfList = function () {
     const st = MF.state;
@@ -435,7 +474,13 @@
     }
     if (tab === 'money') return moneyTable(t);
     if (tab === 'certs') return certsTable(t);
-    return t.notes ? `<div class="pf-note">${esc(t.notes)}</div>` : `<div class="pf-empty">مفيش ملاحظات مسجّلة على المتدرب ده</div>`;
+    return `<div class="pf-notes">
+      <textarea id="pfnotes" class="pf-ta" placeholder="اكتب ملاحظة عن المتدرب… (بتتحفظ على السيرفر)">${esc(t.notes || '')}</textarea>
+      <div class="pf-notesbar">
+        <span class="dt-hint" id="pfnotestat">${t.notes ? 'محفوظة على السيرفر' : 'مفيش ملاحظات محفوظة'}</span>
+        <button class="dt-btn primary" data-act="cs-save-notes">حفظ الملاحظة</button>
+      </div>
+    </div>`;
   }
 
   function uniName(t) {
@@ -465,7 +510,11 @@
       <div class="pf">
         <div class="pf-card">
           <div class="pf-head">
-            <div class="pf-av">${esc((t.full_name || '؟').charAt(0))}</div>
+            <div class="pf-avwrap">
+              <div class="pf-av" id="pfav">${t.photo_path ? '<img id="pfavimg" alt="">' : esc((t.full_name || '؟').charAt(0))}</div>
+              <button class="pf-avbtn" data-act="cs-photo" title="رفع أو تغيير الصورة">📷</button>
+              <input type="file" id="pffile" accept="image/*" hidden>
+            </div>
             <div style="min-width:0">
               <h1>${esc(t.full_name || '—')}</h1>
               <div class="pf-meta">
@@ -608,6 +657,7 @@
     const isConsole = /^#\/(m|t\/|reports)/.test(hash);
     document.body.classList.toggle('console-mode', isConsole);
     if (/^#\/m$/.test(hash)) MF.mount();
+    if (/^#\/t\//.test(hash)) MF.paintPhoto();
     if (/^#\/reports$/.test(hash) && !MF.state.rows) {
       MF.load().then(() => { if (/^#\/reports$/.test(location.hash)) A.render(); }).catch(e => A.toast(e.message, true));
     }
@@ -651,6 +701,27 @@
       const q = document.getElementById('dtq'); if (q) q.value = '';
       document.querySelector('.dt-filters').outerHTML = filterHtml();
       MF.paint();
+      return;
+    }
+    if (act === 'cs-photo') {
+      const f = document.getElementById('pffile');
+      if (f) f.click();
+      return;
+    }
+    if (act === 'cs-save-notes') {
+      const ta = document.getElementById('pfnotes');
+      const id = location.hash.split('/').pop();
+      const t = (A.state.byId || {})[id];
+      if (!ta || !t) return;
+      const btn = el; btn.disabled = true; btn.textContent = 'بيحفظ…';
+      A.sb.from('tr_trainees').update({ notes: ta.value }).eq('id', t.id).then(r => {
+        btn.disabled = false; btn.textContent = 'حفظ الملاحظة';
+        if (r.error) { A.toast(r.error.message, true); return; }
+        t.notes = ta.value;
+        const st = document.getElementById('pfnotestat');
+        if (st) st.textContent = 'اتحفظت ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        A.toast('اتحفظت الملاحظة');
+      });
       return;
     }
     if (act === 'cs-refresh') { A.render(); return; }
@@ -718,8 +789,14 @@
     }
   });
 
-  document.addEventListener('change', function (ev) {
+  document.addEventListener('change', async function (ev) {
     const t = ev.target;
+    if (t.id === 'pffile') {
+      const file = t.files && t.files[0];
+      const tr = (A.state.byId || {})[location.hash.split('/').pop()];
+      if (file && tr) { try { await MF.uploadPhoto(tr, file); } catch (e) { A.toast(e.message, true); } }
+      return;
+    }
     if (t.id === 'dtselall') {
       const st = MF.state;
       if (t.checked) st.view.forEach(i => st.sel.add(st.rows[i].id)); else st.sel.clear();
