@@ -377,6 +377,7 @@
     const hash = location.hash || '#/';
     if (!App.state.user) {
       root.innerHTML = window.Views.login();
+      if (window.Views.afterRender) window.Views.afterRender([]);
       return;
     }
     for (const [re, fn] of routes) {
@@ -388,7 +389,16 @@
   };
 
   /* ---------------- boot ---------------- */
+  App.cleanUrl = function () {
+    try {
+      if (location.search && /(email|password)=/.test(location.search)) {
+        history.replaceState(null, '', location.pathname + (location.hash || ''));
+      }
+    } catch (e) {}
+  };
+
   App.boot = async function () {
+    App.cleanUrl();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }

@@ -96,7 +96,7 @@
           <h1>قاعدة بيانات المتدربين</h1>
           <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
         </div>
-        <form id="loginform" class="card pad">
+        <form id="loginform" class="card pad" method="post" action="#/login">
           <div class="field"><label>الإيميل</label>
             <input type="email" name="email" autocomplete="username" inputmode="email" required placeholder="name@example.com"></div>
           <div class="field"><label>كلمة السر</label>
@@ -619,6 +619,7 @@
         const btn = lf.querySelector('button');
         btn.disabled = true; btn.textContent = '...';
         try {
+          A.cleanUrl && A.cleanUrl();
           await A.signIn((fd.get('email') || '').toString().trim(), (fd.get('password') || '').toString());
           document.getElementById('root').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
           await A.loadAll();
