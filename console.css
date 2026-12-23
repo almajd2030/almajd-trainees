@@ -608,3 +608,11 @@ body.console-mode{background:var(--bg)}
   .kpi .k b{font-size:10.5px}
   .dt-count{font-size:10px}
 }
+/* شرائط تمرير رفيعة بدون أسهم (بدل الشريط القديم على الحد) */
+*{scrollbar-width:thin;scrollbar-color:#cfd6d1 #f4f6f4}
+.dt-scroll::-webkit-scrollbar,.kpi::-webkit-scrollbar{width:10px;height:10px}
+.dt-scroll::-webkit-scrollbar-track,.kpi::-webkit-scrollbar-track{background:#f6f8f6}
+.dt-scroll::-webkit-scrollbar-thumb,.kpi::-webkit-scrollbar-thumb{background:#cfd6d1;border-radius:8px;border:2px solid #f6f8f6}
+.dt-scroll::-webkit-scrollbar-thumb:hover{background:#b6c1bb}
+.dt-scroll::-webkit-scrollbar-button,.kpi::-webkit-scrollbar-button{display:none;width:0;height:0}
+.dt-count{flex:0 0 auto;white-space:nowrap}
