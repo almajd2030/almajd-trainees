@@ -1,5 +1,5 @@
 /* Service Worker — تخزين هيكل التطبيق للاستخدام السريع */
-const CACHE = 'mjd-trainees-v2';
+const CACHE = 'mjd-trainees-v26';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,11 @@ const ASSETS = [
   './app.js',
   './views.js',
   './admin.js',
+  './structure.js',
+  './menoufia.js',
+  './import.js',
+  './console.css',
+  './console.js',
   './boot.js',
   './vendor/supabase.js',
   './vendor/xlsx.mini.min.js',

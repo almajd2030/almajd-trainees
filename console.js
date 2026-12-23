@@ -267,6 +267,7 @@
       ['#/u', 'uni', '🏛', 'الجامعات'],
       ['#/m', 'list', '▤', 'متدربو المنوفية'],
       ['#/reports', 'rep', '📊', 'التقارير'],
+      ['#/import', 'imp', '⤓', 'استيراد'],
       ['#/settings', 'set', '⚙', 'الإعدادات'],
       ['#/audit', 'audit', '🕘', 'سجل الحركة']
     ].map(([h, k, ic, t]) => `<a href="${h}" class="${active === k ? 'on' : ''}"><span class="ic">${ic}</span><span class="lb">${t}</span></a>`).join('');
