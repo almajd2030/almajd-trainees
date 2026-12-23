@@ -730,6 +730,9 @@
     }
     if (/^#\/m$/.test(hash)) MF.mount();
     if (/^#\/t\//.test(hash)) MF.paintPhoto();
+    if (/^#\/import$/.test(hash) && !MF.state.rows) {
+      MF.load().then(() => { if (/^#\/import$/.test(location.hash)) A.render(); }).catch(() => {});
+    }
     if (/^#\/reports$/.test(hash) && !MF.state.rows) {
       MF.load().then(() => { if (/^#\/reports$/.test(location.hash)) A.render(); }).catch(e => A.toast(e.message, true));
     }

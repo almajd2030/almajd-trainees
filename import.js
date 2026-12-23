@@ -330,7 +330,7 @@
         <div class="bl-row"><span>المحافظات</span><b>٢٧ محافظة + «غير محدد»</b></div>
         <div class="bl-row"><span>الأسماء</span><b>ت→ة في آخر الكلمة (ما عدا «الله» و«طه»)</b></div>
         <div class="bl-row"><span>البادئات</span><b>عبدال→عبد ال · ابو→أبو</b></div>
-        <div class="bl-row"><span>الأرقام</span><b>عربية→إنجليزي · ١١ رقم للموبايل</b></div>
+        <div class="bl-row"><span>الأرقام</span><b>عربي إلى إنجليزي · ١١ رقم للموبايل</b></div>
         <div class="bl-row"><span>الخانة الفاضية</span><b>تتحفظ فاضية وتتعرض «—»</b></div></div>
       <div class="blk"><div class="blk-h">قبل ما ترفع</div>
         <div class="bl-row"><span>الصيغة</span><b>Excel أو CSV</b></div>

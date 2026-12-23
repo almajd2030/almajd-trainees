@@ -882,3 +882,6 @@ body.console-mode{background:var(--bg)}
 .home-blocks .blk-links .lnk{min-height:34px;font-size:12px;justify-content:flex-start;padding:0 12px}
 .home-blocks .blk-links .lnk .ic{margin-inline-end:2px}
 .home-blocks .bl-row{min-height:26px}
+
+/* ===== v56: صفحة الاستيراد تبدأ تحت الهيدر بهدوء ===== */
+.imp-wrap{padding-top:10px}
