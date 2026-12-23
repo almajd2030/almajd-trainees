@@ -64,7 +64,7 @@
     return `
     <div class="topbar">
       <div class="brand">
-        <div class="seal">م</div>
+        <div class="seal"><img src="icons/seal-120.png" alt=""></div>
         <div><div class="t">المجد للتدريب</div>
         <div class="s">قاعدة بيانات المتدربين</div></div>
       </div>
@@ -92,7 +92,7 @@
     <div class="login">
       <div class="box">
         <div class="brand">
-          <div class="seal">م</div>
+          <div class="seal"><img src="icons/seal-120.png" alt=""></div>
           <h1>قاعدة بيانات المتدربين</h1>
           <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
         </div>

@@ -16,7 +16,7 @@
     return `
     <div class="splash">
       <button class="splash-seal" data-act="go" data-href="#/u" aria-label="ابدأ">
-        <span>م</span>
+        <img src="icons/seal-560.png" alt="ختم المجد">
       </button>
       <h1>${esc((s.settings && s.settings.center_name) || 'مؤسسة المجد للتدريب')}</h1>
       <p class="muted small">قاعدة بيانات المتدربين</p>
