@@ -153,7 +153,7 @@
     App.state.payments = payments;
     App.state.certs = certs;
     // المتدربون: بيتحملوا صفحة بصفحة من السيرفر (7492 صف)
-    const st = await sb.rpc('tr_stats');
+    const st = await sb.from('tr_stats_v').select('*').maybeSingle();
     App.state.stats = st.error ? null : st.data;
     if (App.isAdmin()) {
       try {
