@@ -851,3 +851,7 @@ body.console-mode{background:var(--bg)}
   .cs-crumb b,.cs-crumb a{font-size:12px}
   .cs-top{gap:6px}
 }
+
+/* ===== v53: زرار الدخول بلغة النيون ===== */
+.login .card .btn,.login .card .btn.block{background:linear-gradient(180deg,#1b4a86,#123055);border:1px solid var(--cy-300);color:#fff;box-shadow:0 0 16px rgba(56,232,255,.35),inset 0 0 16px rgba(56,232,255,.16)}
+.login .card .btn:hover{background:linear-gradient(180deg,#22589b,#143a63);box-shadow:0 0 22px rgba(56,232,255,.5)}
