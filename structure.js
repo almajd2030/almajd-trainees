@@ -32,26 +32,28 @@
   /* ---------- 2) الجامعات ---------- */
   V.universities = function () {
     const list = unis();
-    return V.shell('#/', `
-      <div class="pagehead">
-        <button class="btn ghost sm" data-act="go" data-href="#/">‹ رجوع</button>
-        <h2>الجامعات</h2>
+    const body = `<div class="rp">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div><div style="font-size:16px;font-weight:800">الجامعات</div>
+        <div class="sub" style="font-size:12px;color:#6b7a75">اختار الجامعة عشان تدخل على قاعدة بيانات متدربيها</div></div>
       </div>
-      <div class="grid g2">
+      <div class="grid g2" style="gap:12px">
         ${list.map(u => {
           const isMen = u.slug === 'menoufia';
           const href = isMen ? '#/m' : '#/u/' + u.id;
           const logo = isMen ? 'img/logo-menoufia-256.png' : 'img/logo-tanta-256.png';
-          return `
-          <button class="unibtn" data-act="go" data-href="${href}">
+          return `<button class="uni-card" data-act="go" data-href="${href}">
             <img class="uni-logo" src="${logo}" alt="${esc(u.name)}">
-            <div class="uni-name">${esc(u.name)}</div>
-            <div class="uni-sub">${isMen ? '٧٤٩٢ متدرب · جدول كامل' : facs(u.id).length + ' كلية/قسم'}</div>
+            <div class="n">${esc(u.name)}</div>
+            <div class="s">${isMen ? '٧٤٩٢ متدرب · جدول كامل وتقارير' : facs(u.id).length + ' كلية/قسم'}</div>
+            <div class="go">دخول ›</div>
           </button>`;
         }).join('') || '<div class="empty">مفيش جامعات</div>'}
       </div>
-      ${A.isAdmin() ? '<div class="center" style="margin-top:14px"><button class="btn soft sm" data-act="go" data-href="#/structure">تعديل الهيكل</button></div>' : ''}
-    `, false);
+      ${A.isAdmin() ? '<div style="margin-top:14px"><button class="dt-btn" data-act="go" data-href="#/structure">تعديل الهيكل</button></div>' : ''}
+    </div>`;
+    if (window.Mf && window.Mf.shell) return window.Mf.shell('uni', '<b>الجامعات</b>', body);
+    return V.shell('#/', body, false);
   };
 
   /* ---------- 3) كلية أو متدربين ---------- */

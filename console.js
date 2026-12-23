@@ -289,6 +289,8 @@
     </div>`;
   }
 
+  MF.shell = shell;
+
   /* ---------------- شاشة الجدول ---------------- */
   V.mfList = function () {
     const st = MF.state;
