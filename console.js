@@ -26,11 +26,11 @@
 
   MF.state = {
     rows: null, view: [], loading: false, prog: 0, err: null,
-    q: '', f: {}, sort: { k: 'source_row', dir: 1 },
+    q: '', f: {}, review: false, sort: { k: 'source_row', dir: 1 },
     sel: new Set(), start: -1, end: -1, loadedAt: null
   };
 
-  const LIST_COLS = 'id,source_row,full_name,batch,governorate_clean,city,phone,national_id,qualification,total_paid,remaining_amount,cert_1_no,cert_2_no,cert_3_no,cert_4_no';
+  const LIST_COLS = 'id,source_row,full_name,batch,governorate_clean,city,phone,national_id,qualification,total_paid,remaining_amount,cert_1_no,cert_2_no,cert_3_no,cert_4_no,needs_review,review_note';
 
   const num = A.num;
   const fmt = n => Number(n || 0).toLocaleString('en-US');
@@ -108,6 +108,7 @@
       if (f.full_name && r._name.indexOf(A.norm(f.full_name)) < 0) continue;
       if (f.city && r._city.indexOf(A.norm(f.city)) < 0) continue;
       if (f.phone && String(r.phone || '').indexOf(String(f.phone).trim()) < 0) continue;
+      if (st.review && !r.needs_review) continue;
       if (q) {
         const hit = r._name.indexOf(q) >= 0 || String(r.phone || '').indexOf(q) >= 0 ||
           r._nid.indexOf(q) >= 0 || r._city.indexOf(q) >= 0 || String(r.source_row) === q;
@@ -179,7 +180,7 @@
     return `<div class="dt-row${i % 2 ? ' alt' : ''}${MF.state.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}">
       <div class="c chk" style="right:0"><input type="checkbox" data-act="cs-sel" data-id="${r.id}"${MF.state.sel.has(r.id) ? ' checked' : ''}></div>
       <div class="c idx" style="right:34px">${r.source_row == null ? '' : r.source_row}</div>
-      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}">${esc(r.full_name || '—')}</div>
+      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}">${r.needs_review ? `<span class="dt-rev" title="${esc(r.review_note || 'محتاج مراجعة')}">!</span>` : ''}${esc(r.full_name || '—')}</div>
       <div class="c">${esc(r.batch || '—')}</div>
       <div class="c">${esc(r.governorate_clean || '—')}</div>
       <div class="c">${esc(r.city || '—')}</div>
@@ -231,6 +232,10 @@
       (st.loadedAt ? st.loadedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—');
     const cnt = document.getElementById('dtcount');
     if (cnt) cnt.innerHTML = 'عرض <b>' + fmt(st.view.length) + '</b> من ' + fmt(st.rows.length);
+    const rv = document.getElementById('dtrevn');
+    if (rv) rv.textContent = fmt((st.rows || []).filter(r => r.needs_review).length);
+    const rbtn = document.getElementById('dtreview');
+    if (rbtn) rbtn.classList.toggle('on', !!st.review);
     const foot = document.getElementById('dtfoot');
     if (foot) foot.innerHTML = 'الصفوف المعروضة: <b>' + fmt(st.view.length) + '</b>' +
       (st.sel.size ? ' · محدد: <b>' + fmt(st.sel.size) + '</b>' : '') +
@@ -356,6 +361,7 @@
           <span class="dt-count" id="dtcount">…</span>
           <div class="sp"></div>
           <span class="dt-hint">اضغط على عنوان العمود للترتيب · فلتر تحت كل عمود</span>
+          <button class="dt-btn${st.review ? ' on' : ''}" data-act="cs-review" id="dtreview">محتاج مراجعة <b id="dtrevn">—</b></button>
           <button class="dt-btn" data-act="cs-clearf">مسح الفلاتر</button>
         </div>
         <div class="dt-scroll" id="dtscroll">
@@ -697,8 +703,13 @@
       const b = document.getElementById('dtexpsel'); if (b) b.disabled = !st.sel.size;
       return;
     }
+    if (act === 'cs-review') {
+      st.review = !st.review;
+      MF.paint();
+      return;
+    }
     if (act === 'cs-clearf') {
-      st.f = {}; st.q = '';
+      st.f = {}; st.q = ''; st.review = false;
       const q = document.getElementById('dtq'); if (q) q.value = '';
       document.querySelector('.dt-filters').outerHTML = filterHtml();
       MF.paint();
