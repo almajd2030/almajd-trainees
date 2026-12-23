@@ -885,3 +885,14 @@ body.console-mode{background:var(--bg)}
 
 /* ===== v56: صفحة الاستيراد تبدأ تحت الهيدر بهدوء ===== */
 .imp-wrap{padding-top:10px}
+
+/* ===== v57: عنوان الشريط على الموبايل مش بيتقطع + بلوكات الرئيسية تبان كاملة ===== */
+@media(max-width:960px){
+  .cs-top{height:46px;flex-basis:46px}
+  .cs-crumb{align-items:center;line-height:1.6;padding-block:2px;white-space:nowrap}
+  .cs-crumb a,.cs-crumb b{line-height:1.6;padding-block:1px}
+  .dt-head-bar h1,.pg-head h1{line-height:1.5;padding-top:2px}
+  .home-blocks{grid-auto-rows:auto;align-items:start}
+  .home-blocks .blk{max-height:none;overflow:visible}
+  .home-blocks .blk-links{grid-auto-rows:auto}
+}
