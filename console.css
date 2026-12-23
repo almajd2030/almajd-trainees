@@ -811,3 +811,23 @@ body.console-mode{background:var(--bg)}
 .pg-wrap .dt-btn{background:linear-gradient(180deg,#0f1e33,#0a1524);border-color:rgba(56,232,255,.55);color:#dff6ff;box-shadow:0 0 8px rgba(56,232,255,.22)}
 .pg-wrap .dt-btn:hover{background:linear-gradient(180deg,#14283f,#0d1b2e);border-color:var(--cy-300);color:#fff;box-shadow:0 0 14px rgba(56,232,255,.4)}
 .blk-links .dt-btn{font-size:11.5px}
+
+/* ===== v49: وضوح الزراير والحقول والشرايب على الخلفية الفاتحة ===== */
+.pg-wrap .btn{background:linear-gradient(180deg,#0f1e33,#0a1524);border:1px solid rgba(56,232,255,.5);color:#dff6ff;box-shadow:0 0 8px rgba(56,232,255,.22)}
+.pg-wrap .btn:hover{background:linear-gradient(180deg,#16293f,#0d1b2e);border-color:var(--cy-300);color:#fff;box-shadow:0 0 14px rgba(56,232,255,.4)}
+.pg-wrap .btn.block{background:linear-gradient(180deg,#1b4a86,#123055);border-color:var(--cy-300);color:#fff;box-shadow:0 0 14px rgba(56,232,255,.3)}
+.pg-wrap .btn.ghost,.pg-wrap .btn.soft{background:#fff;border:1px solid #bfdae6;color:#0b2b3a;box-shadow:none}
+.pg-wrap .btn.ghost:hover,.pg-wrap .btn.soft:hover{background:#eef8fc;border-color:#7ec9e0;color:#062431}
+.pg-wrap .btn.gold{background:linear-gradient(180deg,#e6bf55,#b98b23);border-color:#a87d1c;color:#241a02}
+.pg-wrap .btn.danger{background:#a4451c;border-color:#8e3a15;color:#fff}
+/* الحقول على الفاتح */
+.pg-wrap .field label,.pg-wrap label{color:#20362f}
+.pg-wrap input[type=text],.pg-wrap input[type=email],.pg-wrap input[type=password],.pg-wrap input[type=search],.pg-wrap input[type=tel],.pg-wrap input[type=number],.pg-wrap select,.pg-wrap textarea{background:#fff;border:1px solid #cddce4;color:#12211d}
+.pg-wrap input::placeholder,.pg-wrap textarea::placeholder{color:#7d8f97}
+.pg-wrap .field .hint,.pg-wrap .hint,.pg-wrap .small.muted{color:#5c6f6a}
+/* شرايب الحالة */
+.dt-st.mute{background:#e9eef1;color:#3d514b}
+.dt-st.ok{background:#dff3e8;color:#136b45}
+.dt-st.warn{background:#fdeccd;color:#8a4a08}
+/* فلتر الأعمدة الضيقة: الكلمة تبان كاملة */
+.dt-filters select,.dt-filters input{padding-inline:3px;font-size:10.5px;text-overflow:clip}
