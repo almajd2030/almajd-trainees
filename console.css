@@ -576,3 +576,8 @@ body.console-mode{background:var(--bg)}
   .kpi .k b{font-size:11.5px}
   .pg-head h1{font-size:13px}
 }
+@media(min-width:961px){
+  .pf{display:flex;flex-direction:column}
+  .pf-card{flex:1 1 auto;display:flex;flex-direction:column}
+  .pf-body{flex:1 1 auto}
+}
