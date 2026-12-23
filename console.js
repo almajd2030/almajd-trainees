@@ -303,8 +303,10 @@
             <div class="sub" id="dtmeta">${st.rows ? fmt(st.rows.length) + ' متدرب' : 'بيحمّل…'}</div>
           </div>
           <div class="sp"></div>
-          <button class="dt-btn" data-act="cs-export">تصدير CSV</button>
-          <button class="dt-btn primary" id="dtexpsel" data-act="cs-export-sel" disabled>تصدير المحدد</button>
+          <div class="acts">
+            <button class="dt-btn" data-act="cs-export">تصدير CSV</button>
+            <button class="dt-btn primary" id="dtexpsel" data-act="cs-export-sel" disabled>تصدير المحدد</button>
+          </div>
         </div>
         <div class="dt-toolbar">
           <div class="dt-search">
