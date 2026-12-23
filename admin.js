@@ -138,7 +138,7 @@
       </div>
       <div class="small muted" style="margin:8px 2px">${list.length} حركة (آخر 300)</div>
       <div class="card list">${rows || '<div class="empty">مفيش حركات</div>'}</div>`;
-    return V.shell('#/more', content, false);
+    return V.shell('#/audit', content, false);
   };
 
   /* ================= المستخدمون ================= */

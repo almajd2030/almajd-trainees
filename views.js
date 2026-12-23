@@ -493,7 +493,7 @@
         <button class="btn sm soft" data-act="open-cert" data-id="${c.id}">عرض</button>
       </div>`;
     }).join('');
-    return shell('#/more', `<div class="row" style="margin-bottom:10px"><a class="small" href="#/more">‹ رجوع</a></div>
+    return shell('#/certs', `<div class="row" style="margin-bottom:10px"><a class="small" href="#/more">‹ رجوع</a></div>
       <div class="card list">${rows || '<div class="empty">مفيش شهادات صادرة</div>'}</div>`, false);
   };
 
@@ -513,7 +513,7 @@
         <button class="btn block" type="submit">حفظ الإعدادات</button>
       </form>
       <p class="tiny muted center" style="margin-top:12px">التعديل هنا بيأثر على الشهادات الجديدة فقط.</p>`;
-    return shell('#/more', content, false);
+    return shell('#/settings', content, false);
   };
 
   /* ---------------- help ---------------- */
@@ -530,7 +530,7 @@
         <p><b>التثبيت على الموبايل:</b> من كروم: القائمة (⋮) ← «إضافة إلى الشاشة الرئيسية».</p>
         <p class="muted">أي بيانات غلط أو ناقصة: عدّلها من ملف المتدرب، والتغيير بيتحفظ على طول.</p>
       </div>`;
-    return shell('#/more', content, false);
+    return shell('#/help', content, false);
   };
 
   /* ---------------- certificate ---------------- */
