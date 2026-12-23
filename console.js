@@ -9,18 +9,18 @@
 
   /* ---------------- الأعمدة ---------------- */
   const COLS = [
-    { k: 'chk', t: '', w: '36px', cls: 'chk', stick: 0 },
-    { k: 'source_row', t: '#', w: '58px', cls: 'idx', sort: 1, type: 'num', stick: 36 },
-    { k: 'full_name', t: 'الاسم', w: 'minmax(220px,1fr)', cls: 'name', sort: 1, filter: 'text', stick: 94 },
-    { k: 'batch', t: 'الدفعة', w: '92px', sort: 1, filter: 'select' },
-    { k: 'governorate_clean', t: 'المحافظة', w: '108px', sort: 1, filter: 'select' },
-    { k: 'city', t: 'المركز', w: '114px', sort: 1, filter: 'text' },
-    { k: 'phone', t: 'المحمول', w: '116px', sort: 1, filter: 'text', ltr: 1 },
-    { k: 'qualification', t: 'المؤهل', w: '104px', sort: 1, filter: 'select' },
-    { k: 'total_paid', t: 'المدفوع', w: '98px', sort: 1, type: 'num', cls: 'money' },
-    { k: 'remaining_amount', t: 'الباقي', w: '92px', sort: 1, type: 'num', cls: 'money' },
-    { k: 'certs', t: 'الشهادات', w: '80px', sort: 1, type: 'num' },
-    { k: 'status', t: 'الحالة', w: '96px', sort: 1, filter: 'select' }
+    { k: 'chk', t: '', w: '34px', cls: 'chk', stick: 0 },
+    { k: 'source_row', t: '#', w: '52px', cls: 'idx', sort: 1, type: 'num', stick: 34 },
+    { k: 'full_name', t: 'الاسم', w: 'minmax(190px,1fr)', cls: 'name', sort: 1, filter: 'text', stick: 86 },
+    { k: 'batch', t: 'الدفعة', w: '86px', sort: 1, filter: 'select' },
+    { k: 'governorate_clean', t: 'المحافظة', w: '96px', sort: 1, filter: 'select' },
+    { k: 'city', t: 'المركز', w: '102px', sort: 1, filter: 'text' },
+    { k: 'phone', t: 'المحمول', w: '110px', sort: 1, filter: 'text', ltr: 1 },
+    { k: 'qualification', t: 'المؤهل', w: '94px', sort: 1, filter: 'select' },
+    { k: 'total_paid', t: 'المدفوع', w: '92px', sort: 1, type: 'num', cls: 'money' },
+    { k: 'remaining_amount', t: 'الباقي', w: '86px', sort: 1, type: 'num', cls: 'money' },
+    { k: 'certs', t: 'الشهادات', w: '74px', sort: 1, type: 'num' },
+    { k: 'status', t: 'الحالة', w: '90px', sort: 1, filter: 'select' }
   ];
   const GRID = COLS.map(c => c.w).join(' ');
 
@@ -178,8 +178,8 @@
     const st = r._status;
     return `<div class="dt-row${i % 2 ? ' alt' : ''}${MF.state.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}">
       <div class="c chk" style="right:0"><input type="checkbox" data-act="cs-sel" data-id="${r.id}"${MF.state.sel.has(r.id) ? ' checked' : ''}></div>
-      <div class="c idx" style="right:36px">${r.source_row == null ? '' : r.source_row}</div>
-      <div class="c name stick" style="right:94px" title="${esc(r.full_name || '')}">${esc(r.full_name || '—')}</div>
+      <div class="c idx" style="right:34px">${r.source_row == null ? '' : r.source_row}</div>
+      <div class="c name stick" style="right:86px" title="${esc(r.full_name || '')}">${esc(r.full_name || '—')}</div>
       <div class="c">${esc(r.batch || '—')}</div>
       <div class="c">${esc(r.governorate_clean || '—')}</div>
       <div class="c">${esc(r.city || '—')}</div>
@@ -269,10 +269,10 @@
       ['#/reports', 'rep', '📊', 'التقارير'],
       ['#/settings', 'set', '⚙', 'الإعدادات'],
       ['#/audit', 'audit', '🕘', 'سجل الحركة']
-    ].map(([h, k, ic, t]) => `<a href="${h}" class="${active === k ? 'on' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
+    ].map(([h, k, ic, t]) => `<a href="${h}" class="${active === k ? 'on' : ''}"><span class="ic">${ic}</span><span class="lb">${t}</span></a>`).join('');
     return `<div class="cs">
       <aside class="cs-side">
-        <div class="cs-brand"><img src="icons/seal-120.png" alt=""><div><div class="t">المجد للتدريب</div><div class="s">قاعدة بيانات المتدربين</div></div></div>
+        <div class="cs-brand"><img src="icons/seal-120.png" alt=""><div class="bt"><div class="t">المجد للتدريب</div><div class="s">قاعدة بيانات المتدربين</div></div></div>
         <nav class="cs-nav">${nav}</nav>
         <div class="sep"></div>
         <div class="foot">مؤسسة المجد للتدريب<br>وتنمية المهارات</div>
