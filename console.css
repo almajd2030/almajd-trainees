@@ -636,3 +636,7 @@ body.console-mode{background:var(--bg)}
   .c-batch{display:none!important}
   .c-stt .dt-st{font-size:9.5px;padding:1px 5px;white-space:nowrap}
 }
+.dt-scroll::-webkit-scrollbar-track,.kpi::-webkit-scrollbar-track{background:transparent}
+.dt-scroll::-webkit-scrollbar-thumb,.kpi::-webkit-scrollbar-thumb{background:#d7ddd9;border:2px solid transparent;background-clip:content-box;border-radius:8px}
+.dt-scroll::-webkit-scrollbar-thumb:hover{background:#bcc6c0;background-clip:content-box}
+.dt-scroll{scrollbar-color:#d7ddd9 transparent}
