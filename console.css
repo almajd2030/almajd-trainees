@@ -831,3 +831,15 @@ body.console-mode{background:var(--bg)}
 .dt-st.warn{background:#fdeccd;color:#8a4a08}
 /* فلتر الأعمدة الضيقة: الكلمة تبان كاملة */
 .dt-filters select,.dt-filters input{padding-inline:3px;font-size:10.5px;text-overflow:clip}
+
+/* ===== v50: زراير النيون تفضل مقروءة على أي خلفية + عنوان الشاشة على الموبايل ===== */
+.dt-btn{background:linear-gradient(180deg,#0f1e33,#0a1524);border:1px solid rgba(56,232,255,.5);color:#dff6ff;box-shadow:0 0 8px rgba(56,232,255,.2)}
+.dt-btn:hover{background:linear-gradient(180deg,#16293f,#0d1b2e);border-color:var(--cy-300);color:#fff;box-shadow:0 0 14px rgba(56,232,255,.4)}
+.dt-btn.primary{background:linear-gradient(180deg,#1b4a86,#123055);border-color:var(--cy-300);color:#fff;box-shadow:0 0 12px rgba(56,232,255,.32)}
+.dt-btn[disabled],.dt-btn:disabled{background:linear-gradient(180deg,#14202e,#0d1725);border-color:rgba(56,232,255,.2);color:#7d97ad;opacity:.7;box-shadow:none}
+.dt-toolbar .dt-btn,.dt-head-bar .dt-btn,.cs-top .dt-btn{background:linear-gradient(180deg,rgba(56,232,255,.16),rgba(43,108,255,.14));border-color:rgba(56,232,255,.5);color:#eaf9ff}
+.pg-wrap .field input,.pg-wrap .field select,.pg-wrap .field textarea{border-color:#cfdde5}
+@media(max-width:960px){
+  .cs-crumb{display:flex;align-items:center;gap:4px;font-size:11px;max-width:44vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#a9c4dd}
+  .cs-crumb b,.cs-crumb a{color:#eaf9ff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
