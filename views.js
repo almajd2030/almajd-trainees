@@ -664,7 +664,7 @@
       });
       return;
     }
-    if (act === 'new-trainee') { traineeForm(null); return; }
+    if (act === 'new-trainee') { traineeForm(null, el.dataset.cohort || null); return; }
     if (act === 'edit-trainee') { traineeForm(A.traineeById(el.dataset.id)); return; }
     if (act === 'del-trainee') {
       const t = A.traineeById(el.dataset.id);
@@ -702,7 +702,7 @@
   });
 
   /* ---------------- forms ---------------- */
-  function traineeForm(t) {
+  function traineeForm(t, cohortId) {
     const isEdit = !!t;
     openDlg(isEdit ? 'تعديل بيانات متدرب' : 'متدرب جديد', `
       <div class="field"><label>الاسم بالكامل *</label><input name="full_name" required value="${esc(t ? t.full_name : '')}"></div>
@@ -727,6 +727,7 @@
       });
       const bd = (fd.get('birth_date') || '').toString();
       payload.birth_date = bd || null;
+      if (!isEdit && cohortId) payload.cohort_id = cohortId;
       if (!payload.full_name) throw new Error('الاسم مطلوب');
       const saved = await A.saveTrainee(payload, t ? t.id : null);
       A.toast(isEdit ? 'اتحفظت البيانات' : 'اتضاف المتدرب');

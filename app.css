@@ -267,3 +267,31 @@ table.t th{color:var(--muted);font-weight:700;font-size:12px}
   .cert .frame{border-color:#b98b23 !important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---------- الهيكل: جامعة/كلية/دفعة ---------- */
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;text-align:center;
+  background:radial-gradient(900px 500px at 50% -10%,#dff0ec,transparent),var(--bg)}
+.splash-seal{width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 30%,#fff8e6,#e9d79a);
+  color:var(--teal);font-size:62px;font-weight:800;box-shadow:0 18px 40px rgba(15,107,92,.25);cursor:pointer;display:grid;place-items:center;
+  animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.splash h1{font-size:20px;margin:18px 0 4px}
+.splash-stats{display:flex;gap:22px;margin-top:30px;color:var(--muted);font-size:12px}
+.splash-stats b{display:block;font-size:19px;color:var(--teal)}
+.pagehead{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.pagehead h2{font-size:17px}
+.unibtn{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 14px;display:flex;flex-direction:column;
+  align-items:center;gap:8px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+.unibtn:active{transform:scale(.98)}
+.uni-seal{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8e6,#e9d79a);color:var(--teal);
+  display:grid;place-items:center;font-size:26px;font-weight:800;border:2px solid #fff;box-shadow:0 6px 16px rgba(15,107,92,.15)}
+.uni-name{font-weight:800}
+.uni-sub{font-size:12px;color:var(--muted)}
+.cohortbtn{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 14px;text-align:center;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .12s ease}
+.cohortbtn:active{transform:scale(.98)}
+.coh-name{font-weight:800;font-size:16px;color:var(--teal)}
+.coh-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.structrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.structrow.sub{padding-right:18px;font-size:13px;color:var(--ink-2)}
+.card,.item{transition:background .15s ease}
