@@ -644,3 +644,5 @@ body.console-mode{background:var(--bg)}
 .kpi::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .dt-scroll::-webkit-scrollbar-button,.kpi::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important;background:transparent!important}
 .dt-scroll::-webkit-scrollbar-corner{background:transparent}
+.dt-scroll{scrollbar-width:none;-ms-overflow-style:none}
+.dt-scroll::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
