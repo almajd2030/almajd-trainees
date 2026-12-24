@@ -427,6 +427,11 @@
     App.cleanUrl();
     /* لينك استرجاع كلمة السر: التوكن بييجي في الهاش */
     const hh = location.hash || '';
+    /* لينك استرجاع منتهي أو مستخدم: سوبابيز بيرجّع error في الهاش */
+    if (/error=/.test(hh) && /(otp_expired|access_denied|invalid|expired)/.test(hh)) {
+      App.state.recoveryError = 'اللينك انتهى أو اتستخدم قبل كده، اطلب لينك جديد.';
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
     if (/access_token=/.test(hh) && /type=recovery/.test(hh)) {
       const q = new URLSearchParams(hh.replace(/^#/, ''));
       const at = q.get('access_token'), rt = q.get('refresh_token') || '';
@@ -434,6 +439,7 @@
         const r = await sb.auth.setSession({ access_token: at, refresh_token: rt });
         if (r.error) throw r.error;
         App.state.recovery = true;
+        App.state.recoveryError = '';
         App.state.user = r.data.user || null;
       } catch (e) {
         App.state.recoveryError = 'لينك الاسترجاع انتهت صلاحيته أو اتستخدم قبل كده. اطلب لينك جديد.';

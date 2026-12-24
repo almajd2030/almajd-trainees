@@ -1,5 +1,5 @@
 /* Service Worker — تخزين هيكل التطبيق للاستخدام السريع */
-const CACHE = 'mjd-trainees-v58';
+const CACHE = 'mjd-trainees-v59';
 const ASSETS = [
   './',
   './index.html',
