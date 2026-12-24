@@ -134,7 +134,7 @@
         <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
         <div class="card pad">
           <p class="small" style="color:#b3261e;margin:0 0 8px;line-height:1.9">الحساب ده مش مصرح له بالدخول على قاعدة المتدربين.</p>
-          <p class="small" style="margin:0 0 12px;line-height:1.9">سجّل الدخول بحساب مسؤول من الإعدادات، أو كلّم مدير القاعدة.</p>
+          <p class="small" style="margin:0 0 12px;line-height:1.9;color:#dfe6f2">سجّل الدخول بحساب مسؤول من الإعدادات، أو كلّم مدير القاعدة.</p>
           <button class="btn ghost block" type="button" data-act="signout">تسجيل الخروج من هذا الجهاز</button>
         </div>
         <p class="tiny note">البيانات خاصة — ممنوع مشاركة الرابط أو كلمة السر.</p>
