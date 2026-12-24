@@ -346,6 +346,7 @@
       App.state.user = null;
       throw new Error('الحساب ده مش مفعّل على قاعدة البيانات. كلّم المدير.');
     }
+    App.state.loginNotice = '';
     sb.rpc('tr_log_login').then(() => {}, () => {});
     return data.user;
   };
@@ -471,8 +472,8 @@
       await sb.auth.signOut();
       App.state.user = null;
       restoreCache();
+      App.state.loginNotice = 'الحساب ده مش مصرح له بالدخول على قاعدة المتدربين. سجّل الدخول بحساب مسؤول.';
       App.render();
-      setTimeout(() => App.toast('الحساب ده مش مفعّل على قاعدة البيانات', true), 300);
       return;
     }
     try {

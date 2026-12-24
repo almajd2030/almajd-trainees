@@ -106,7 +106,7 @@
         <img class="seal-img" src="icons/seal-560.png" alt="ختم المجد">
         <h1>قاعدة بيانات المتدربين</h1>
         <div class="sub">مؤسسة المجد للتدريب وتنمية المهارات</div>
-        ${(A.state && A.state.recoveryError) ? '<div class="card pad" style="margin-bottom:10px;border-color:#b3261e;background:#fdecec"><p class="small" style="color:#b3261e;margin:0;line-height:1.8">' + A.esc(A.state.recoveryError) + '</p></div>' : ''}
+        ${(A.state && (A.state.recoveryError || A.state.loginNotice)) ? '<div class="card pad" style="margin-bottom:10px;border-color:#b3261e;background:#fdecec"><p class="small" style="color:#b3261e;margin:0;line-height:1.8">' + A.esc(A.state.recoveryError || A.state.loginNotice) + '</p></div>' : ''}
         <form id="loginform" class="card pad" method="post" action="#/login">
           <div class="field"><label>اسم المستخدم أو الإيميل</label>
             <input type="text" name="user" autocomplete="username" required placeholder="Mahmoud" dir="auto">
