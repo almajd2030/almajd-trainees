@@ -24,6 +24,7 @@
       admins: [],
       audit: [],
       role: null,
+      blocked: false,
       loadedAt: null,
       offline: !navigator.onLine,
       q: '',
@@ -342,9 +343,10 @@
     const r = await sb.rpc('tr_my_role');
     App.state.role = r.error ? null : (r.data || null);
     if (!App.state.role) {
-      await sb.auth.signOut();
-      App.state.user = null;
-      throw new Error('الحساب ده مش مفعّل على قاعدة البيانات. كلّم المدير.');
+      /* مش أدمن: منعملش signOut — الجلسة مشتركة مع تطبيق تاني على نفس الدومين */
+      App.state.blocked = true;
+      App.render();
+      throw new Error('الحساب ده مش مصرح له بالدخول على قاعدة المتدربين.');
     }
     App.state.loginNotice = '';
     sb.rpc('tr_log_login').then(() => {}, () => {});
@@ -354,6 +356,7 @@
     await sb.auth.signOut();
     App.state.user = null;
     App.state.role = null;
+    App.state.blocked = false;
     App.state.audit = [];
     App.state.admins = [];
     localStorage.removeItem('mjd_tr_cache');
@@ -399,6 +402,11 @@
     const hash = location.hash || '#/';
     if (App.state.recovery) {
       root.innerHTML = window.Views.recovery();
+      if (window.Views.afterRender) window.Views.afterRender([]);
+      return;
+    }
+    if (App.state.blocked) {
+      root.innerHTML = window.Views.blocked();
       if (window.Views.afterRender) window.Views.afterRender([]);
       return;
     }
@@ -469,10 +477,9 @@
       App.state.role = r.error ? null : (r.data || null);
     } catch (e) { App.state.role = null; }
     if (!App.state.role) {
-      await sb.auth.signOut();
-      App.state.user = null;
+      /* جلسة موجودة بس مش أدمن: نسيب الجلسة زي ما هي (مشتركة مع تطبيق تاني) ونمنع الداتا */
       restoreCache();
-      App.state.loginNotice = 'الحساب ده مش مصرح له بالدخول على قاعدة المتدربين. سجّل الدخول بحساب مسؤول.';
+      App.state.blocked = true;
       App.render();
       return;
     }
