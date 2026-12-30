@@ -363,15 +363,17 @@
     }
     if (act === 'rep-reset') { A.state.rep = { course: '', from: '', to: '', status: '' }; A.render(); return; }
     if (act === 'rep-export-trainees') {
-      const rows = A.state.trainees.map(t => ({
-        'الرقم': t.code || '', 'الاسم': t.full_name || '', 'التليفون': t.phone || '',
-        'المحافظة': t.governorate || '', 'العنوان': t.address || '', 'الميلاد': t.birth_date || '',
-        'المؤهل': t.qualification || '', 'ملاحظات': t.notes || '', 'تاريخ التسجيل': t.reg_date || '',
-        'عدد الدورات': A.enrollmentsOf(t.id).length,
-        'المطلوب': A.enrollmentsOf(t.id).reduce((x, e) => x + A.num(e.fee_due), 0),
-        'المدفوع': A.paidForTrainee(t.id),
-        'المتبقي': A.enrollmentsOf(t.id).reduce((x, e) => x + A.num(e.fee_due), 0) - A.paidForTrainee(t.id)
-      }));
+      A.toast('بجهز الملف…');
+      const cols = [['code','بطاقة الطالبة'],['full_name','الاسم رباعى'],['batch','الدفعة'],['governorate_clean','المحافظة'],['city','المركز'],['village','القرية'],['guardian_national_id','رقم بطاقة ولى الامر'],['guardian_job','وظيفة ولى الامر'],['birth_date','تاريخ الميلاد'],['qualification','المؤهل الدراسى'],['phone','المحمول'],['mobile2','المحمول 2'],['mobile3','المحمول 3'],['email','البريد الالكترونى'],['marital_status','الحالة الاجتماعية'],['deposit_amount','مقدم'],['deposit_date','تاريخ المقدم'],['reg_date','تاريخ التقديم'],['remaining_amount','باقى'],['remaining_date','تاريخ الباقى'],['inst_1','قسط 1'],['inst_1_date','تاريخ ق 1'],['inst_2','قسط 2'],['inst_2_date','تاريخ ق 2'],['inst_3','قسط 3'],['inst_3_date','تاريخ ق 3'],['inst_4','قسط 4'],['inst_4_date','تاريخ ق 4'],['inst_5','قسط 5'],['inst_5_date','تاريخ ق 5'],['inst_6','قسط 6'],['inst_6_date','تاريخ ق 6'],['inst_7','قسط 7'],['inst_7_date','تاريخ ق 7'],['inst_8','قسط 8'],['inst_8_date','تاريخ ق 8'],['certificates_flag','شهادات'],['certificates_date','تاريخ شهادات'],['rcpt_1','ايصال1'],['rcpt_1_date','تاريخ ايصال1'],['cert_1_no','رقم ش 1'],['cert_1_from','من 1'],['cert_1_to','الى 1'],['rcpt_2','ايصال2'],['rcpt_2_date','تاريخ ايصال2'],['cert_2_no','رقم ش 2'],['cert_2_from','من 2'],['cert_2_to','الى 2'],['rcpt_3','ايصال3'],['rcpt_3_date','تاريخ ايصال3'],['cert_3_no','رقم ش 3'],['cert_3_from','من 3'],['cert_3_to','الى 3'],['rcpt_4','ايصال4'],['rcpt_4_date','تاريخ ايصال4'],['cert_4_no','رقم ش 4'],['cert_4_from','من 4'],['cert_4_to','الى 4'],['certs_received','استلام الشهادات'],['certs_received_date','تاريخ الاستلام'],['has_photo','صورة شخصية'],['notes','ملاحظات'],['national_id','الرقم القومي'],['ledger_total','المبلغ'],['total_paid','اجمالي المدفوع'],['gender','النوع']];
+      let all = [], from = 0;
+      for (;;) {
+        const { data, error } = await A.sb.from('tr_trainees').select('*').order('source_row').range(from, from + 999);
+        if (error) { A.toast(error.message, true); return; }
+        all = all.concat(data || []);
+        if (!data || data.length < 1000) break;
+        from += 1000;
+      }
+      const rows = all.map(t => { const o = {}; cols.forEach(([k, l]) => { o[l] = t[k] === null || t[k] === undefined ? '' : t[k]; }); return o; });
       A.exportCSV(rows, 'المتدربين.csv'); return;
     }
     if (act === 'rep-export-payments') {

@@ -182,6 +182,7 @@
           <div class="k">الإيميل</div><div>${esc(t.email || '—')}</div>
           <div class="k">الحالة</div><div>${esc(t.marital_status || '—')}</div>
           <div class="k">ولي الأمر</div><div>${esc(t.guardian_job || '—')}</div>
+          <div class="k">بطاقة الطالبة</div><div>${esc(t.code || '—')}</div>
           <div class="k">رقم البطاقة</div><div>${A.isAdmin() ? esc(t.national_id || '—') : (t.national_id ? '••••••••' + String(t.national_id).slice(-4) : '—')}</div>
           <div class="k">رقم ولي الأمر</div><div>${A.isAdmin() ? esc(t.guardian_national_id || '—') : '••••'}</div>
           <div class="k">صورة</div><div>${esc(t.has_photo || '—')}</div>
@@ -192,6 +193,7 @@
       body = `<div class="grid g3">
           ${V.statCard('إجمالي المدفوع', A.money(paid), 'gold')}
           ${V.statCard('الباقي', A.money(rest), rest > 0 ? 'red' : '')}
+          ${V.statCard('المبلغ في الملف', A.money(A.num(t.ledger_total)), 'teal')}
           ${V.statCard('عدد الدفعات', String(pay.length), 'teal')}
         </div>
         <div class="card list" style="margin-top:12px">
