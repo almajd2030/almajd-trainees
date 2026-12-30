@@ -111,7 +111,7 @@
     ['deposit_amount', 'المقدم', ['المقدم', 'مقدم', 'الحجز', 'deposit']],
     ['remaining_amount', 'الباقي', ['الباقي', 'الباقى', 'المتبقي', 'المتبقى', 'remaining']]
   ];
-  for (let i = 8; i >= 1; i--) {
+  for (let i = 12; i >= 1; i--) {
     FIELDS.splice(3, 0, ['inst_' + i + '_date', 'تاريخ القسط ' + i, ['تاريخ القسط ' + i, 'تاريخ قسط ' + i]]);
     FIELDS.splice(3, 0, ['inst_' + i, 'قسط ' + i, ['القسط ' + i, 'قسط ' + i, 'installment ' + i]]);
   }
