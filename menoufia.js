@@ -158,7 +158,7 @@
     const tab = A.state.tab || 'info';
     const pay = [
       ['مقدم', t.deposit_amount, t.deposit_date],
-      ...Array.from({ length: 8 }, (_, i) => ['قسط ' + (i + 1), t['inst_' + (i + 1)], t['inst_' + (i + 1) + '_date']])
+      ...Array.from({ length: 12 }, (_, i) => ['قسط ' + (i + 1), t['inst_' + (i + 1)], t['inst_' + (i + 1) + '_date']])
     ].filter(x => A.num(x[1]) > 0);
     const certs = [1, 2, 3, 4].map(i => ({
       i, no: t['cert_' + i + '_no'], from: t['cert_' + i + '_from'], to: t['cert_' + i + '_to'],
